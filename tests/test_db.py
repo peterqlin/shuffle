@@ -96,10 +96,26 @@ def test_seed_matches_seed_file(conn):
     assert conn.execute("SELECT COUNT(*) FROM songs").fetchone()[0] == expected_songs
 
 
-def test_every_band_has_two_albums(conn):
+def seed_albums() -> list[tuple[str, dict]]:
+    data = json.loads(DEFAULT_SEED_PATH.read_text(encoding="utf-8"))
+    return [(band["name"], album) for band in data["bands"] for album in band["albums"]]
+
+
+def test_every_band_has_its_seed_albums(conn):
+    expected = {}
+    for band_name, album in seed_albums():
+        expected[band_name] = expected.get(band_name, 0) + 1
     catalog = load_catalog(conn)
     for band in list_bands(conn):
-        assert len(catalog[band.band_id]) == 2, band.name
+        assert len(catalog[band.band_id]) == expected[band.name] >= 2, band.name
+
+
+def test_seed_albums_have_unique_titles_and_tracks():
+    seen = set()
+    for band_name, album in seed_albums():
+        assert (band_name, album["title"]) not in seen
+        seen.add((band_name, album["title"]))
+        assert album["tracks"] and len(set(album["tracks"])) == len(album["tracks"]), album["title"]
 
 
 def test_seed_is_idempotent(conn):
@@ -135,7 +151,7 @@ def test_albums_hold_band_name_and_release_year(conn):
     bands = {band.band_id: band.name for band in list_bands(conn)}
     albums = list_albums(conn)
     assert [(bands[a.band_id], a.name, a.release_year) for a in albums.values()] == expected
-    assert len(albums) == 20
+    assert len(albums) == len(seed_albums())
 
 
 def test_album_band_foreign_key_enforced(conn):
@@ -177,7 +193,7 @@ def test_ensure_db_rebuilds_outdated_schema(tmp_path):
     c = connect(db_path)
     columns = [row[1] for row in c.execute("PRAGMA table_info(songs)")]
     assert c.execute("PRAGMA user_version").fetchone()[0] == SCHEMA_VERSION
-    assert len(list_albums(c)) == 20
+    assert len(list_albums(c)) == len(seed_albums())
     c.close()
     assert "album_id" in columns and "album" not in columns and "band_id" not in columns
 

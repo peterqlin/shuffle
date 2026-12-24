@@ -17,9 +17,12 @@ PARENTHETICAL = re.compile(r"\([^()]*\)")
 AUDIO_VARIANT_WORDS = re.compile(
     r"\b(sped|spedup|speed|slowed|remix|mix|extended|short|inst|instrumental|acoustic|"
     r"live|karaoke|demo|remastered|edit|cam|teaser|trailer|highlight|medley|film|practice|"
-    r"english|japanese|chinese)\b|@"
+    r"english|japanese|chinese)\b"
 )
 VISUAL_VARIANT_WORDS = re.compile(r"\b(ver|version|performance|choreography|visualizer)\b")
+MENTION = re.compile(r"@\S+")
+VERSION_TAG = re.compile(r"\(([^()]*?)\s*\b(?:ver|version)\b\.?\s*\d*\)", re.IGNORECASE)
+RECORDING_QUALIFIER = re.compile(r"^(\d+|final|korean|original|new|band|orchestra)$")
 
 
 def search_name(band_name: str) -> str:
@@ -48,6 +51,15 @@ def _variant_words(pattern: re.Pattern, text: str, song_title: str) -> set[str]:
     return set(pattern.findall(text)) - set(pattern.findall(song_title.lower()))
 
 
+def recording_tags(title: str) -> set[str]:
+    """Version tags that mark a different recording, e.g. '(2023 Ver.)' or '(Final version)' -> {'2023'}.
+
+    Tags that only change the video, such as '(Performance ver.)' or '(MINJI ver.)', are ignored.
+    """
+    qualifiers = (_normalize(q) for q in VERSION_TAG.findall(title))
+    return {q for q in qualifiers if RECORDING_QUALIFIER.match(q)}
+
+
 def youtube_search_url(band_name: str, title: str) -> str:
     query = f"{search_name(band_name)} {title}"
     return "https://www.youtube.com/results?" + urllib.parse.urlencode({"search_query": query})
@@ -57,9 +69,13 @@ def title_matches(video_title: str, band_name: str, song_title: str) -> bool:
     """True when the video title, minus band names and tags like 'Official MV', is the song title.
 
     Parenthetical parts (member credits, features, Korean or English alternates) may be
-    dropped, or one of them may itself be the title, as in "'뛰어(JUMP)' M/V".
+    dropped, or one of them may itself be the title, as in "'뛰어(JUMP)' M/V". Recording
+    tags such as '(2023 Ver.)' must be the same on both, so a re-recording never stands
+    in for the original or the other way round.
     """
-    text = video_title.lower()
+    if recording_tags(video_title) != recording_tags(song_title):
+        return False
+    text = MENTION.sub(" ", video_title.lower())
     for alias in _band_aliases(band_name):
         text = text.replace(alias, " ")
     if _variant_words(AUDIO_VARIANT_WORDS, text, song_title):
@@ -76,16 +92,27 @@ def title_matches(video_title: str, band_name: str, song_title: str) -> bool:
 
 
 def trusted_channel(entry: dict, band_name: str) -> int | None:
-    """Rank the uploader: 2 for the group's or its label's verified channel, 1 for its Topic channel."""
+    """Rank the uploader: 2 for the group's or its label's verified channel, 1 for its Topic channel.
+
+    A label channel carries every artist on the label, so its uploads count only when the
+    video title names the group.
+    """
     channel = (entry.get("channel") or entry.get("uploader") or "").strip().lower()
     band = _normalize(search_name(band_name))
     if channel == f"{search_name(band_name).lower()} - topic":
         return 1
-    if entry.get("channel_is_verified") and (
-        _normalize(channel).startswith(band) or _normalize(channel) in LABEL_CHANNELS
-    ):
+    if not entry.get("channel_is_verified"):
+        return None
+    if _normalize(channel).startswith(band):
+        return 2
+    video_title = (entry.get("title") or "").lower()
+    if _normalize(channel) in LABEL_CHANNELS and any(alias in video_title for alias in _band_aliases(band_name)):
         return 2
     return None
+
+
+def version_tags(title: str) -> set[str]:
+    return {_normalize(q) for q in VERSION_TAG.findall(title)}
 
 
 def score(entry: dict, band_name: str, title: str) -> int | None:
@@ -97,6 +124,8 @@ def score(entry: dict, band_name: str, title: str) -> int | None:
         return None
     channel_rank = trusted_channel(entry, band_name)
     if channel_rank is None:
+        return None
+    if channel_rank == 1 and version_tags(entry.get("title") or "") != version_tags(title):
         return None
     visual_variant = bool(_variant_words(VISUAL_VARIANT_WORDS, (entry.get("title") or "").lower(), title))
     return channel_rank * 2 - visual_variant

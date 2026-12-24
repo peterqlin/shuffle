@@ -16,6 +16,12 @@ from shuffle.youtube import score, search_name, title_matches, youtube_search_ur
         ("If You Want (그래도 돼요)", "i-dle ((G)I-DLE)", "If You Want"),
         ("NewJeans (뉴진스) 'Hype Boy' Official MV (MINJI ver.)", "NewJeans", "Hype Boy"),
         ('"Mean Girls” (Official Audio) | KATSEYE', "KATSEYE", "Mean Girls"),
+        ('ITZY "WANNABE" M/V @ITZY', "ITZY", "Wannabe"),
+        ("BDZ (Korean Ver.)", "TWICE", "BDZ (Korean ver.)"),
+        ("BREAKTHROUGH (Korean Ver.)", "TWICE", "Breakthrough (Korean version)"),
+        ("FEARLESS (2023 Ver.)", "LE SSERAFIM", "Fearless (2023 version)"),
+        ("DYNAMITE (Final Ver.)", "ITZY", "Dynamite (Final version)"),
+        ("NewJeans (뉴진스) 'Hype Boy' Official MV (Performance ver.1)", "NewJeans", "Hype Boy"),
     ],
 )
 def test_title_matches_official_uploads(video_title, band, song):
@@ -33,6 +39,10 @@ def test_title_matches_official_uploads(video_title, band, song):
         ("ILLIT (아일릿) ‘체포하겠어 (You’re Under Arrest)’ @TBS「CDTV LIVE! LIVE!」", "ILLIT", "You're Under Arrest"),
         ("aespa 에스파 'LEMONADE' Dance Practice", "aespa", "Lemonade"),
         ("[FULL CAM] ILLIT (아일릿) 'MORE' | @연세대학교", "ILLIT", "More"),
+        ("FEARLESS (2023 Ver.)", "LE SSERAFIM", "Fearless"),
+        ("Blue Flame (2023 Ver.)", "LE SSERAFIM", "Blue Flame"),
+        ("ITZY - Dynamite (Audio Clip)", "ITZY", "Dynamite (Final version)"),
+        ("BABYMONSTER - 'BATTER UP' M/V", "BABYMONSTER", "Batter Up (7 version)"),
     ],
 )
 def test_title_rejects_other_songs_and_versions(video_title, band, song):
@@ -49,6 +59,17 @@ def test_score_requires_trusted_channel():
     assert score(entry(title, "HYBE LABELS"), "ILLIT", "More") is not None
     assert score(entry("More", "ILLIT - Topic", verified=None), "ILLIT", "More") is not None
     assert score(entry(title, "Jiminie10D"), "ILLIT", "More") is None
+
+
+def test_label_channel_upload_must_name_the_group():
+    other_artist = "miss A “다른 남자 말고 너(Only You)” M/V"
+    assert score(entry(other_artist, "JYP Entertainment"), "TWICE", "Only You") is None
+    assert score(entry('TWICE "Only You" M/V', "JYP Entertainment"), "TWICE", "Only You") is not None
+
+
+def test_topic_upload_with_version_tag_is_a_different_recording():
+    assert score(entry("CELEBRATION (Supergirl ver.)", "LE SSERAFIM - Topic", verified=None), "LE SSERAFIM", "Celebration") is None
+    assert score(entry("BDZ (Korean Ver.)", "TWICE - Topic", verified=None), "TWICE", "BDZ (Korean ver.)") is not None
 
 
 def test_score_prefers_plain_official_upload_over_variants():

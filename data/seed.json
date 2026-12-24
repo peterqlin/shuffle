@@ -7,7 +7,13 @@
         {"title": "Deadline", "type": "EP", "released": "2026-02-27",
          "tracks": ["Jump", "Go", "Me and My", "Champion", "Fxxxboy"]},
         {"title": "Born Pink", "type": "studio", "released": "2022-09-16",
-         "tracks": ["Pink Venom", "Shut Down", "Typa Girl", "Yeah Yeah Yeah", "Hard to Love", "The Happiest Girl", "Tally", "Ready for Love"]}
+         "tracks": ["Pink Venom", "Shut Down", "Typa Girl", "Yeah Yeah Yeah", "Hard to Love", "The Happiest Girl", "Tally", "Ready for Love"]},
+        {"title": "The Album", "type": "studio", "released": "2020-10-02",
+         "tracks": ["How You Like That", "Ice Cream", "Pretty Savage", "Bet You Wanna", "Lovesick Girls", "Crazy Over You", "Love to Hate Me", "You Never Know"]},
+        {"title": "Kill This Love", "type": "EP", "released": "2019-04-05",
+         "tracks": ["Kill This Love", "Don't Know What to Do", "Kick It", "Hope Not (아니길)"]},
+        {"title": "Square Up", "type": "EP", "released": "2018-06-15",
+         "tracks": ["Ddu-Du Ddu-Du (뚜두뚜두)", "Forever Young", "Really", "See U Later"]}
       ]
     },
     {
@@ -17,7 +23,29 @@
         {"title": "Motto", "type": "EP", "released": "2026-05-18",
          "tracks": ["Motto", "Glitch", "You and I", "Pocket", "Asylum", "Look", "Undefined", "Tangerine"]},
         {"title": "Tunnel Vision", "type": "EP", "released": "2025-11-10",
-         "tracks": ["Focus", "Tunnel Vision", "DYT", "Flicker", "Nocturne", "8-bit Heart"]}
+         "tracks": ["Focus", "Tunnel Vision", "DYT", "Flicker", "Nocturne", "8-bit Heart"]},
+        {"title": "Girls Will Be Girls", "type": "EP", "released": "2025-06-09",
+         "tracks": ["Girls Will Be Girls", "Kiss & Tell", "Locked N Loaded", "Promise", "Walk"]},
+        {"title": "Gold", "type": "EP", "released": "2024-10-15",
+         "tracks": ["Gold", "Imaginary Friend", "Bad Girls R Us", "Supernatural", "Five", "Vay", "Born to Be (Final version)", "Untouchable (Final version)", "Mr. Vampire (Final version)", "Dynamite (Final version)", "Escalator (Final version)"]},
+        {"title": "Born to Be", "type": "EP", "released": "2024-01-08",
+         "tracks": ["Born to Be", "Untouchable", "Mr. Vampire", "Dynamite", "Crown on My Head", "Blossom", "Run Away", "Mine", "Yet, But", "Escalator"]},
+        {"title": "Kill My Doubt", "type": "EP", "released": "2023-07-31",
+         "tracks": ["Bet on Me", "Cake", "None of My Business", "Bratty (나쁜애)", "Psychic Lover", "Kill Shot"]},
+        {"title": "Cheshire", "type": "EP", "released": "2022-11-30",
+         "tracks": ["Cheshire", "Snowy", "Freaky", "Boys Like You"]},
+        {"title": "Checkmate", "type": "EP", "released": "2022-07-15",
+         "tracks": ["Sneakers", "Racer", "What I Want", "Free Fall", "365", "Domino"]},
+        {"title": "Crazy in Love", "type": "studio", "released": "2021-09-24",
+         "tracks": ["Loco", "Swipe", "Sooo Lucky", "#Twenty", "B[oo]m-Boxx", "Gas Me Up", "Love Is", "Chillin' Chillin'", "Mirror"]},
+        {"title": "Guess Who", "type": "EP", "released": "2021-04-30",
+         "tracks": ["In the Morning", "Sorry Not Sorry", "Kidding Me", "Wild Wild West", "Shoot!", "Tennis (0:0)"]},
+        {"title": "Not Shy", "type": "EP", "released": "2020-08-17",
+         "tracks": ["Not Shy", "Don't Give a What", "Louder", "iD", "Surf", "Be in Love"]},
+        {"title": "It'z Me", "type": "EP", "released": "2020-03-09",
+         "tracks": ["Wannabe", "Ting Ting Ting", "That's a No No", "Nobody Like You", "You Make Me", "I Don't Wanna Dance", "24Hrs"]},
+        {"title": "It'z Icy", "type": "EP", "released": "2019-07-29",
+         "tracks": ["Icy", "Cherry", "It'z Summer"]}
       ]
     },
     {
@@ -27,7 +55,11 @@
         {"title": "Choom", "type": "EP", "released": "2026-05-04",
          "tracks": ["Moon", "Choom (춤)", "I Like It", "Locked In"]},
         {"title": "We Go Up", "type": "EP", "released": "2025-10-10",
-         "tracks": ["We Go Up", "Psycho", "Supa Dupa Luv", "Wild"]}
+         "tracks": ["We Go Up", "Psycho", "Supa Dupa Luv", "Wild"]},
+        {"title": "Drip", "type": "studio", "released": "2024-11-01",
+         "tracks": ["Clik Clak", "Drip", "Love, Maybe", "Really Like You", "Billionaire", "Love in My Heart", "Woke Up in Tokyo", "Forever"]},
+        {"title": "Babymons7er", "type": "EP", "released": "2024-04-01",
+         "tracks": ["Monsters (Intro)", "Sheesh", "Like That", "Stuck in the Middle (7 version)", "Batter Up (7 version)", "Dream"]}
       ]
     },
     {
@@ -37,7 +69,9 @@
         {"title": "Wild", "type": "EP", "released": "2026-08-14",
          "tracks": ["Pinky Up", "Animal", "Hootie Frutti", "Bel Air", "That Way"]},
         {"title": "Beautiful Chaos", "type": "EP", "released": "2025-06-27",
-         "tracks": ["Gnarly", "Gabriela", "Gameboy", "Mean Girls", "M.I.A"]}
+         "tracks": ["Gnarly", "Gabriela", "Gameboy", "Mean Girls", "M.I.A"]},
+        {"title": "SIS (Soft Is Strong)", "type": "EP", "released": "2024-08-16",
+         "tracks": ["Debut", "Touch", "My Way", "I'm Pretty", "Tonight I Might"]}
       ]
     },
     {
@@ -47,7 +81,13 @@
         {"title": "Break Even", "type": "EP", "released": "2026-10-26",
          "tracks": ["Super in Love", "More", "You're Under Arrest", "Pop"]},
         {"title": "Mamihlapinatapai", "type": "EP", "released": "2026-04-30",
-         "tracks": ["GRWM (Get Ready With Me)", "It's Me", "Paw, Paw!", "Mamihlapinatapai", "Love, Older You"]}
+         "tracks": ["GRWM (Get Ready With Me)", "It's Me", "Paw, Paw!", "Mamihlapinatapai", "Love, Older You"]},
+        {"title": "Bomb", "type": "EP", "released": "2025-06-16",
+         "tracks": ["Little Monster", "Do the Dance (빌려온 고양이)", "Jellyous", "Oops!", "밤소풍"]},
+        {"title": "I'll Like You", "type": "EP", "released": "2024-10-21",
+         "tracks": ["I'll Like You", "Cherish (My Love)", "IYKYK (If You Know You Know)", "Pimple", "Tick-Tack"]},
+        {"title": "Super Real Me", "type": "EP", "released": "2024-03-25",
+         "tracks": ["My World", "Magnetic", "Midnight Fiction", "Lucky Girl Syndrome"]}
       ]
     },
     {
@@ -57,7 +97,19 @@
         {"title": "Lemonade", "type": "studio", "released": "2026-05-29",
          "tracks": ["WDA (Whole Different Animal)", "Lemonade", "Shakin'", "Can't Help Myself", "Camouflage", "Bite", "Switchblade", "Roll", "My Plan", "'Til We Die"]},
         {"title": "Rich Man", "type": "EP", "released": "2025-09-05",
-         "tracks": ["Rich Man", "Drift", "Bubble", "Count on Me", "Angel #48", "To the Girls"]}
+         "tracks": ["Rich Man", "Drift", "Bubble", "Count on Me", "Angel #48", "To the Girls"]},
+        {"title": "Whiplash", "type": "EP", "released": "2024-10-21",
+         "tracks": ["Whiplash", "Kill It", "Flights, Not Feelings", "Pink Hoodie", "Flowers", "Just Another Girl"]},
+        {"title": "Armageddon", "type": "studio", "released": "2024-05-27",
+         "tracks": ["Supernova", "Armageddon", "Set the Tone", "Mine", "Licorice", "Bahama", "Long Chat (#♥)", "Prologue", "Live My Life", "Melody"]},
+        {"title": "Drama", "type": "EP", "released": "2023-11-10",
+         "tracks": ["Drama", "Trick or Trick", "Don't Blink", "Hot Air Balloon", "YOLO", "You"]},
+        {"title": "My World", "type": "EP", "released": "2023-05-08",
+         "tracks": ["Welcome to My World", "Spicy", "Salty & Sweet", "Thirsty", "I'm Unhappy", "'Til We Meet Again"]},
+        {"title": "Girls", "type": "EP", "released": "2022-07-08",
+         "tracks": ["Girls", "Illusion", "Lingo", "Life's Too Short", "ICU"]},
+        {"title": "Savage", "type": "EP", "released": "2021-10-05",
+         "tracks": ["Aenergy", "Savage", "I'll Make You Cry", "Yeppi Yeppi", "Iconic", "Lucid Dream"]}
       ]
     },
     {
@@ -67,7 +119,41 @@
         {"title": "Ten: The Story Goes On", "type": "studio", "released": "2025-10-10",
          "tracks": ["Me+You", "Meeeeee", "Fix a Drink", "Move Like That", "Decaffeinated", "ATM", "Stone Cold", "Chess", "In My Room", "Dive In"]},
         {"title": "This Is For", "type": "studio", "released": "2025-07-11",
-         "tracks": ["Four", "This Is For", "Options", "Mars", "Right Hand Girl", "Peach Gelato", "Hi Hello", "Battitude", "Dat Ahh Dat Ooh", "Let Love Go", "G.O.A.T.", "Talk", "Seesaw", "Heartbreak Avenue"]}
+         "tracks": ["Four", "This Is For", "Options", "Mars", "Right Hand Girl", "Peach Gelato", "Hi Hello", "Battitude", "Dat Ahh Dat Ooh", "Let Love Go", "G.O.A.T.", "Talk", "Seesaw", "Heartbreak Avenue"]},
+        {"title": "Strategy", "type": "EP", "released": "2024-12-06",
+         "tracks": ["Strategy", "Kiss My Troubles Away", "Like It Like It", "Sweetest Obsession", "Keeper", "Magical"]},
+        {"title": "With You-th", "type": "EP", "released": "2024-02-23",
+         "tracks": ["I Got You", "One Spark", "Rush", "New New", "Bloom", "You Get Me"]},
+        {"title": "Ready to Be", "type": "EP", "released": "2023-03-10",
+         "tracks": ["Set Me Free", "Moonlight Sunrise", "Got the Thrills", "Blame It on Me", "Wallflower", "Crazy Stupid Love"]},
+        {"title": "Between 1&2", "type": "EP", "released": "2022-08-26",
+         "tracks": ["Talk That Talk", "Queen of Hearts", "Basics", "Trouble", "Brave", "Gone", "When We Were Kids"]},
+        {"title": "Formula of Love: O+T=<3", "type": "studio", "released": "2021-11-12",
+         "tracks": ["Scientist", "Moonlight", "Icon", "Cruel", "Real You", "F.I.L.A. (Fall in Love Again)", "Last Waltz", "Espresso", "Rewind", "Cactus", "Push & Pull", "Hello", "1, 3, 2", "Candy"]},
+        {"title": "Taste of Love", "type": "EP", "released": "2021-06-11",
+         "tracks": ["Alcohol-Free", "First Time", "Scandal", "Conversation", "Baby Blue Love", "SOS"]},
+        {"title": "Eyes Wide Open", "type": "studio", "released": "2020-10-26",
+         "tracks": ["I Can't Stop Me", "Hell in Heaven", "Up No More", "Do What We Like", "Bring It Back", "Believer", "Queen", "Go Hard", "Shot Clock", "Handle It", "Depend on You", "Say Something", "Behind the Mask"]},
+        {"title": "More & More", "type": "EP", "released": "2020-06-01",
+         "tracks": ["More & More", "Oxygen", "Firework", "Make Me Go", "Shadow", "Don't Call Me Again", "Sweet Summer Day"]},
+        {"title": "Feel Special", "type": "EP", "released": "2019-09-23",
+         "tracks": ["Feel Special", "Rainbow", "Get Loud", "Trick It", "Love Foolish", "21:29", "Breakthrough (Korean version)"]},
+        {"title": "Fancy You", "type": "EP", "released": "2019-04-22",
+         "tracks": ["Fancy", "Stuck in My Head", "Girls Like Us", "Hot", "Turn It Up", "Strawberry"]},
+        {"title": "Yes or Yes", "type": "EP", "released": "2018-11-05",
+         "tracks": ["Yes or Yes", "Say You Love Me", "LaLaLa", "Young & Wild", "Sunset", "After Moon", "BDZ (Korean ver.)"]},
+        {"title": "What Is Love?", "type": "EP", "released": "2018-04-09",
+         "tracks": ["What Is Love?", "Sweet Talker", "Ho!", "Dejavu", "Say Yes"]},
+        {"title": "Twicetagram", "type": "studio", "released": "2017-10-30",
+         "tracks": ["Likey", "Turtle", "Missing U", "Wow", "FFW", "Ding Dong", "24/7", "Look at Me", "Rollin'", "Love Line", "Don't Give Up", "You in My Heart", "Jaljayo Good Night"]},
+        {"title": "Signal", "type": "EP", "released": "2017-05-15",
+         "tracks": ["Signal", "Three Times a Day", "Only You", "Hold Me Tight", "Eye Eye Eyes", "Someone Like Me"]},
+        {"title": "Twicecoaster: Lane 1", "type": "EP", "released": "2016-10-24",
+         "tracks": ["TT", "1 to 10", "Ponytail", "Jelly Jelly", "Pit-A-Pat", "Next Page", "One in a Million"]},
+        {"title": "Page Two", "type": "EP", "released": "2016-04-25",
+         "tracks": ["Cheer Up", "Precious Love", "Touchdown", "Tuk Tok", "Woohoo", "My Headphones On"]},
+        {"title": "The Story Begins", "type": "EP", "released": "2015-10-20",
+         "tracks": ["Like Ooh-Ahh", "Do It Again", "Going Crazy", "Truth", "Candy Boy", "Like a Fool"]}
       ]
     },
     {
@@ -77,7 +163,17 @@
         {"title": "Pureflow Pt. 1", "type": "studio", "released": "2026-05-22",
          "tracks": ["Pureflow", "Boompala", "Celebration", "Creatures", "Iffy Iffy", "Need Your Company", "Sonder", "Saki", "Irony", "Trust Exercise", "Liminal Space"]},
         {"title": "Hot", "type": "EP", "released": "2025-03-14",
-         "tracks": ["Born Fire", "Hot", "Come Over", "Ash", "So Cynical (Badum)"]}
+         "tracks": ["Born Fire", "Hot", "Come Over", "Ash", "So Cynical (Badum)"]},
+        {"title": "Crazy", "type": "EP", "released": "2024-08-30",
+         "tracks": ["Chasing Lightning", "Crazy", "Pierrot", "1-800-Hot-N-Fun", "Crazier (미치지 못하는 이유)"]},
+        {"title": "Easy", "type": "EP", "released": "2024-02-19",
+         "tracks": ["Good Bones", "Easy", "Swan Song", "Smart", "We Got So Much"]},
+        {"title": "Unforgiven", "type": "studio", "released": "2023-05-01",
+         "tracks": ["The World Is My Oyster (2023 version)", "Fearless (2023 version)", "Blue Flame (2023 version)", "The Hydra", "Antifragile", "Impurities", "Burn the Bridge", "Unforgiven", "No-Return (Into the Unknown)", "Eve, Psyche & the Bluebeard's Wife (이브, 프시케 그리고 푸른 수염의 아내)", "Fearnot (Between You, Me and the Lamppost) (피어나)", "Flash Forward", "Fire in the Belly"]},
+        {"title": "Antifragile", "type": "EP", "released": "2022-10-17",
+         "tracks": ["The Hydra", "Antifragile", "Impurities", "No Celestial", "Good Parts (When the Quality Is Bad but I Am)"]},
+        {"title": "Fearless", "type": "EP", "released": "2022-05-02",
+         "tracks": ["The World Is My Oyster", "Fearless", "Blue Flame", "The Great Mermaid", "Sour Grapes"]}
       ]
     },
     {
@@ -97,7 +193,25 @@
         {"title": "We Made", "type": "EP", "released": "2026-07-06",
          "tracks": ["Mono", "Gimme Dat Love", "Morning", "Crow", "Love Is Pain"]},
         {"title": "We Are", "type": "EP", "released": "2025-05-19",
-         "tracks": ["Good Thing", "Girlfriend", "Love Tease", "Chain", "Unstoppable", "If You Want"]}
+         "tracks": ["Good Thing", "Girlfriend", "Love Tease", "Chain", "Unstoppable", "If You Want"]},
+        {"title": "I Sway", "type": "EP", "released": "2024-07-08",
+         "tracks": ["Klaxon (클락션)", "Last Forever", "Bloom", "Neverland"]},
+        {"title": "2", "type": "studio", "released": "2024-01-29",
+         "tracks": ["Super Lady", "Revenge", "Doll", "Vision", "7Days", "Fate (나는 아픈 건 딱 질색이니까)", "Rollie", "Wife"]},
+        {"title": "I Feel", "type": "EP", "released": "2023-05-15",
+         "tracks": ["Queencard (퀸카)", "Allergy", "Lucid", "All Night", "Paradise", "Peter Pan (어린 어른)"]},
+        {"title": "I Love", "type": "EP", "released": "2022-10-17",
+         "tracks": ["Nxde", "Love", "Change", "Reset", "Sculpture (조각품)", "Dark (X-File)"]},
+        {"title": "I Never Die", "type": "studio", "released": "2022-03-14",
+         "tracks": ["Tomboy", "Never Stop Me (말리지 마)", "Villain Dies", "Already", "Polaroid", "Escape", "Liar", "My Bag"]},
+        {"title": "I Burn", "type": "EP", "released": "2021-01-11",
+         "tracks": ["Hann (Alone in Winter) (한(寒))", "Hwaa (화(火花))", "Moon", "Where Is Love", "Lost", "Dahlia"]},
+        {"title": "I Trust", "type": "EP", "released": "2020-04-06",
+         "tracks": ["Oh My God", "Luv U (사랑해)", "Maybe", "Lion"]},
+        {"title": "I Made", "type": "EP", "released": "2019-02-26",
+         "tracks": ["Senorita", "What's Your Name", "Put It Straight (싫다고 말해)", "Give Me Your (주세요)", "Blow Your Mind"]},
+        {"title": "I Am", "type": "EP", "released": "2018-05-02",
+         "tracks": ["Latata", "$$$ (달라)", "Maze", "Don't Text Me", "What's in Your House? (알고 싶어)", "Hear Me (들어줘요)"]}
       ]
     }
   ]

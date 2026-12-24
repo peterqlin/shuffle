@@ -1,10 +1,28 @@
 {
   "BABYMONSTER": {
+    "Babymons7er": {
+      "Batter Up (7 version)": "https://www.youtube.com/watch?v=UAIWgiJYi8s",
+      "Dream": "https://www.youtube.com/watch?v=ynOtYmpZxak",
+      "Like That": "https://www.youtube.com/watch?v=ZJ4ET48IoiM",
+      "Monsters (Intro)": "https://www.youtube.com/watch?v=XnvvqFWdoz0",
+      "Sheesh": "https://www.youtube.com/watch?v=2wA_b6YHjqQ",
+      "Stuck in the Middle (7 version)": "https://www.youtube.com/watch?v=u1GVtUHb2TM"
+    },
     "Choom": {
       "Choom (춤)": "https://www.youtube.com/watch?v=x3eqqoZPV_E",
       "I Like It": "https://www.youtube.com/watch?v=9cS2wv6AfHk",
       "Locked In": "https://www.youtube.com/watch?v=PDs_wgMaG48",
       "Moon": "https://www.youtube.com/watch?v=xXZwZ0DolJc"
+    },
+    "Drip": {
+      "Billionaire": "https://www.youtube.com/watch?v=kBLEW6gXhGE",
+      "Clik Clak": "https://www.youtube.com/watch?v=o0oW3lPoOXM",
+      "Drip": "https://www.youtube.com/watch?v=Zp-Jhuhq0bQ",
+      "Forever": "https://www.youtube.com/watch?v=eJCHKjt0MPw",
+      "Love in My Heart": "https://www.youtube.com/watch?v=1kXLsrun51s",
+      "Love, Maybe": "https://www.youtube.com/watch?v=q2KJumLIxsM",
+      "Really Like You": "https://www.youtube.com/watch?v=XShaIZs7J7M",
+      "Woke Up in Tokyo": "https://www.youtube.com/watch?v=KcSwEoDRWTA"
     },
     "We Go Up": {
       "Psycho": "https://www.youtube.com/watch?v=yd_uG3TtREs",
@@ -30,22 +48,144 @@
       "Go": "https://www.youtube.com/watch?v=2GJfWMYCWY0",
       "Jump": "https://www.youtube.com/watch?v=CgCVZdcKcqY",
       "Me and My": "https://www.youtube.com/watch?v=AJ2QxtR0dJc"
+    },
+    "Kill This Love": {
+      "Don't Know What to Do": "https://www.youtube.com/watch?v=ePaI1ztB_5o",
+      "Hope Not (아니길)": "https://www.youtube.com/watch?v=l6zMnMMzsss",
+      "Kick It": "https://www.youtube.com/watch?v=-gZC9hC1PDQ",
+      "Kill This Love": "https://www.youtube.com/watch?v=2S24-y0Ij3Y"
+    },
+    "Square Up": {
+      "Ddu-Du Ddu-Du (뚜두뚜두)": "https://www.youtube.com/watch?v=IHNzOHi8sJs",
+      "Forever Young": "https://www.youtube.com/watch?v=-gibBYpzZbI",
+      "Really": "https://www.youtube.com/watch?v=He322O1JWgU",
+      "See U Later": "https://www.youtube.com/watch?v=fpimnj4SNjQ"
+    },
+    "The Album": {
+      "Crazy Over You": "https://www.youtube.com/watch?v=Wu9EupoKUls",
+      "How You Like That": "https://www.youtube.com/watch?v=ioNng23DkIM",
+      "Ice Cream": "https://www.youtube.com/watch?v=vRXZj0DzXIA",
+      "Love to Hate Me": "https://www.youtube.com/watch?v=wlzGXcTzdzU",
+      "Lovesick Girls": "https://www.youtube.com/watch?v=dyRsYk0LyA8",
+      "Pretty Savage": "https://www.youtube.com/watch?v=F8c8f2nK82w",
+      "You Never Know": "https://www.youtube.com/watch?v=4Kk_iaaHd_Y"
     }
   },
   "ILLIT": {
+    "Bomb": {
+      "Do the Dance (빌려온 고양이)": "https://www.youtube.com/watch?v=negtrQu5mTA",
+      "Jellyous": "https://www.youtube.com/watch?v=GkG60kISnfc",
+      "Oops!": "https://www.youtube.com/watch?v=iIFTQcBiEJA"
+    },
     "Break Even": {
       "More": "https://www.youtube.com/watch?v=oSJX4sCLFfo",
       "Pop": "https://www.youtube.com/watch?v=M2Tb2kjzzxo",
       "Super in Love": "https://www.youtube.com/watch?v=AQUrMavKqVg"
+    },
+    "I'll Like You": {
+      "Cherish (My Love)": "https://www.youtube.com/watch?v=tbDGl7jEazA",
+      "I'll Like You": "https://www.youtube.com/watch?v=NChlBP5DSc4",
+      "IYKYK (If You Know You Know)": "https://www.youtube.com/watch?v=qh7F1sFkOaY",
+      "Pimple": "https://www.youtube.com/watch?v=4ehnJaIcEAI",
+      "Tick-Tack": "https://www.youtube.com/watch?v=-nEGVrzPaiU"
     },
     "Mamihlapinatapai": {
       "GRWM (Get Ready With Me)": "https://www.youtube.com/watch?v=pJusqOVhoFk",
       "Love, Older You": "https://www.youtube.com/watch?v=9IRtzlfyiFo",
       "Mamihlapinatapai": "https://www.youtube.com/watch?v=Lds_DyEYAk0",
       "Paw, Paw!": "https://www.youtube.com/watch?v=b8xFEnrDuIU"
+    },
+    "Super Real Me": {
+      "Lucky Girl Syndrome": "https://www.youtube.com/watch?v=UCmgGZbfjmk",
+      "Magnetic": "https://www.youtube.com/watch?v=Vk5-c_v4gMU",
+      "Midnight Fiction": "https://www.youtube.com/watch?v=Sr7dWdf4Z3U",
+      "My World": "https://www.youtube.com/watch?v=X1xQhbffaN8"
     }
   },
   "ITZY": {
+    "Born to Be": {
+      "Blossom": "https://www.youtube.com/watch?v=8tqk7dtKzhA",
+      "Born to Be": "https://www.youtube.com/watch?v=4R7vRFGJr3k",
+      "Crown on My Head": "https://www.youtube.com/watch?v=VEzGTLrbABs",
+      "Dynamite": "https://www.youtube.com/watch?v=mIGgvjhBOV4",
+      "Escalator": "https://www.youtube.com/watch?v=J8kNU4LAGPo",
+      "Mine": "https://www.youtube.com/watch?v=kAl9jnN1Nco",
+      "Mr. Vampire": "https://www.youtube.com/watch?v=VkIEfqHFNkU",
+      "Run Away": "https://www.youtube.com/watch?v=s811h4d8Pos",
+      "Untouchable": "https://www.youtube.com/watch?v=5e3rKInegeU",
+      "Yet, But": "https://www.youtube.com/watch?v=qdKeu-Yd5uM"
+    },
+    "Checkmate": {
+      "365": "https://www.youtube.com/watch?v=PjcQLFXmTe4",
+      "Domino": "https://www.youtube.com/watch?v=kCOVW0LpiG8",
+      "Free Fall": "https://www.youtube.com/watch?v=LHtr3MXyIt0",
+      "Racer": "https://www.youtube.com/watch?v=oRGdH-0hgr8",
+      "Sneakers": "https://www.youtube.com/watch?v=Hbb5GPxXF1w",
+      "What I Want": "https://www.youtube.com/watch?v=B1pRdtxtae4"
+    },
+    "Cheshire": {
+      "Boys Like You": "https://www.youtube.com/watch?v=6uZy86ePgO0",
+      "Cheshire": "https://www.youtube.com/watch?v=zugAhfd2r0g",
+      "Freaky": "https://www.youtube.com/watch?v=PIvq8qmepZA",
+      "Snowy": "https://www.youtube.com/watch?v=93kqKgTuzO8"
+    },
+    "Crazy in Love": {
+      "#Twenty": "https://www.youtube.com/watch?v=ptK2ksLVYwE",
+      "B[oo]m-Boxx": "https://www.youtube.com/watch?v=a8SJ_0CbVZo",
+      "Chillin' Chillin'": "https://www.youtube.com/watch?v=91EfQzmS81o",
+      "Gas Me Up": "https://www.youtube.com/watch?v=AQrU6TrkwvA",
+      "Loco": "https://www.youtube.com/watch?v=MjCZfZfucEc",
+      "Love Is": "https://www.youtube.com/watch?v=in0SRybHXLM",
+      "Mirror": "https://www.youtube.com/watch?v=q_a2fyIMIOI",
+      "Sooo Lucky": "https://www.youtube.com/watch?v=6wSj1coZmu0",
+      "Swipe": "https://www.youtube.com/watch?v=9oyodEkzn94"
+    },
+    "Girls Will Be Girls": {
+      "Girls Will Be Girls": "https://www.youtube.com/watch?v=1KhOhW_O8-k",
+      "Kiss & Tell": "https://www.youtube.com/watch?v=zu1bwdcNv7I",
+      "Locked N Loaded": "https://www.youtube.com/watch?v=0qb798SaBxQ",
+      "Promise": "https://www.youtube.com/watch?v=7_QpKfXf6Bc",
+      "Walk": "https://www.youtube.com/watch?v=XRjXN9sM1VQ"
+    },
+    "Gold": {
+      "Bad Girls R Us": "https://www.youtube.com/watch?v=PfE_bxJ5k2o",
+      "Dynamite (Final version)": "https://www.youtube.com/watch?v=K9vrwiXpWmc",
+      "Escalator (Final version)": "https://www.youtube.com/watch?v=3q7xZt7xAAw",
+      "Gold": "https://www.youtube.com/watch?v=eMk_0svqsnI",
+      "Imaginary Friend": "https://www.youtube.com/watch?v=NrUlydECU-8",
+      "Mr. Vampire (Final version)": "https://www.youtube.com/watch?v=ZD0cuY3N6jY",
+      "Supernatural": "https://www.youtube.com/watch?v=NxtsCb9Jrfk",
+      "Vay": "https://www.youtube.com/watch?v=ARxdsGOsLI0"
+    },
+    "Guess Who": {
+      "In the Morning": "https://www.youtube.com/watch?v=_ysomCGaZLw",
+      "Kidding Me": "https://www.youtube.com/watch?v=05FVZuJf528",
+      "Shoot!": "https://www.youtube.com/watch?v=4-wFebOZAeA",
+      "Sorry Not Sorry": "https://www.youtube.com/watch?v=nQKIWy27zN4",
+      "Tennis (0:0)": "https://www.youtube.com/watch?v=qiroTPghEFA",
+      "Wild Wild West": "https://www.youtube.com/watch?v=ye2dakJAbiE"
+    },
+    "It'z Icy": {
+      "Cherry": "https://www.youtube.com/watch?v=4aaml8qpQHg",
+      "Icy": "https://www.youtube.com/watch?v=zndvqTc4P9I",
+      "It'z Summer": "https://www.youtube.com/watch?v=b1hyjSA4ONc"
+    },
+    "It'z Me": {
+      "24Hrs": "https://www.youtube.com/watch?v=9-1qmaq5mic",
+      "I Don't Wanna Dance": "https://www.youtube.com/watch?v=_VWUihDbl0M",
+      "Nobody Like You": "https://www.youtube.com/watch?v=mtaQO9YGhsw",
+      "That's a No No": "https://www.youtube.com/watch?v=ajdX8MQVkdo",
+      "Wannabe": "https://www.youtube.com/watch?v=fE2h3lGlOsk",
+      "You Make Me": "https://www.youtube.com/watch?v=jkgQMEoEbvE"
+    },
+    "Kill My Doubt": {
+      "Bet on Me": "https://www.youtube.com/watch?v=RmTq3cJqyCo",
+      "Bratty (나쁜애)": "https://www.youtube.com/watch?v=-Rfu2--mB8s",
+      "Cake": "https://www.youtube.com/watch?v=0bIRwBpBcZQ",
+      "Kill Shot": "https://www.youtube.com/watch?v=Xkk6-iihefk",
+      "None of My Business": "https://www.youtube.com/watch?v=FcQ6oB1JPiA",
+      "Psychic Lover": "https://www.youtube.com/watch?v=dzhdy5vlIAI"
+    },
     "Motto": {
       "Asylum": "https://www.youtube.com/watch?v=cmbBWMjqdfY",
       "Glitch": "https://www.youtube.com/watch?v=2tSwKws79s8",
@@ -55,6 +195,13 @@
       "Tangerine": "https://www.youtube.com/watch?v=HFvvX_KrLS0",
       "Undefined": "https://www.youtube.com/watch?v=BPJayDTuF38",
       "You and I": "https://www.youtube.com/watch?v=URBjYPDH71g"
+    },
+    "Not Shy": {
+      "Don't Give a What": "https://www.youtube.com/watch?v=Cfaeja_Ag50",
+      "Louder": "https://www.youtube.com/watch?v=FVqPi8-yEjE",
+      "Not Shy": "https://www.youtube.com/watch?v=wTowEKjDGkU",
+      "Surf": "https://www.youtube.com/watch?v=Jsdo5PtMrIs",
+      "iD": "https://www.youtube.com/watch?v=IVcGkibsOVs"
     },
     "Tunnel Vision": {
       "8-bit Heart": "https://www.youtube.com/watch?v=BCLfyHkSFq4",
@@ -67,11 +214,17 @@
   },
   "KATSEYE": {
     "Beautiful Chaos": {
-      "Gabriela": "https://www.youtube.com/watch?v=co-TFLbaZAE",
+      "Gabriela": "https://www.youtube.com/watch?v=CjnB56tSCQI",
       "Gameboy": "https://www.youtube.com/watch?v=-bC4iak3kxg",
       "Gnarly": "https://www.youtube.com/watch?v=R2-yomhYAj4",
       "M.I.A": "https://www.youtube.com/watch?v=KRkEjdjzbrw",
       "Mean Girls": "https://www.youtube.com/watch?v=V9FyVxAyUa0"
+    },
+    "SIS (Soft Is Strong)": {
+      "Debut": "https://www.youtube.com/watch?v=bYg6aMDQ_TA",
+      "I'm Pretty": "https://www.youtube.com/watch?v=H-R87It_dKw",
+      "Tonight I Might": "https://www.youtube.com/watch?v=21ipP_aiYME",
+      "Touch": "https://www.youtube.com/watch?v=l9CZykYZkOQ"
     },
     "Wild": {
       "Animal": "https://www.youtube.com/watch?v=m7k9UMcHbr0",
@@ -82,6 +235,30 @@
     }
   },
   "LE SSERAFIM": {
+    "Antifragile": {
+      "Antifragile": "https://www.youtube.com/watch?v=oA8QPRqdVYA",
+      "Good Parts (When the Quality Is Bad but I Am)": "https://www.youtube.com/watch?v=c_5PAWfIlGs",
+      "No Celestial": "https://www.youtube.com/watch?v=vouaohkX-HU",
+      "The Hydra": "https://www.youtube.com/watch?v=rT-cOsDpqZ4"
+    },
+    "Crazy": {
+      "1-800-Hot-N-Fun": "https://www.youtube.com/watch?v=rGD5U8u1Dk0",
+      "Chasing Lightning": "https://www.youtube.com/watch?v=AR62ph7FPs0",
+      "Crazier (미치지 못하는 이유)": "https://www.youtube.com/watch?v=zP9_TemzFZs",
+      "Crazy": "https://www.youtube.com/watch?v=lfbKowKS4XU",
+      "Pierrot": "https://www.youtube.com/watch?v=SAmxlMQb4LA"
+    },
+    "Easy": {
+      "Easy": "https://www.youtube.com/watch?v=qEW5IPfGLUI",
+      "Good Bones": "https://www.youtube.com/watch?v=14tbvcSdj0w",
+      "Swan Song": "https://www.youtube.com/watch?v=eNxb2wt11sM",
+      "We Got So Much": "https://www.youtube.com/watch?v=9qjFPQqcQM4"
+    },
+    "Fearless": {
+      "Sour Grapes": "https://www.youtube.com/watch?v=V9Wsm0hlLUI",
+      "The Great Mermaid": "https://www.youtube.com/watch?v=bi6wlq4148s",
+      "The World Is My Oyster": "https://www.youtube.com/watch?v=lUL7bX_Fa1c"
+    },
     "Hot": {
       "Ash": "https://www.youtube.com/watch?v=G6CSdvvrI-k",
       "Born Fire": "https://www.youtube.com/watch?v=2Pn-fgHmmB4",
@@ -100,6 +277,19 @@
       "Saki": "https://www.youtube.com/watch?v=uNvewjHnHzM",
       "Sonder": "https://www.youtube.com/watch?v=Bjf4F_rBvig",
       "Trust Exercise": "https://www.youtube.com/watch?v=riLpx8N4FGI"
+    },
+    "Unforgiven": {
+      "Antifragile": "https://www.youtube.com/watch?v=oA8QPRqdVYA",
+      "Blue Flame (2023 version)": "https://www.youtube.com/watch?v=qOeMKg6BeGY",
+      "Burn the Bridge": "https://www.youtube.com/watch?v=oRHyRoJQxJ0",
+      "Eve, Psyche & the Bluebeard's Wife (이브, 프시케 그리고 푸른 수염의 아내)": "https://www.youtube.com/watch?v=oW4weQY2tzg",
+      "Fearless (2023 version)": "https://www.youtube.com/watch?v=82gb0tGRCvk",
+      "Fire in the Belly": "https://www.youtube.com/watch?v=p4S4kwrBvks",
+      "Flash Forward": "https://www.youtube.com/watch?v=X8L2CV9PyHw",
+      "No-Return (Into the Unknown)": "https://www.youtube.com/watch?v=wrRu7R7eEBo",
+      "The Hydra": "https://www.youtube.com/watch?v=rT-cOsDpqZ4",
+      "The World Is My Oyster (2023 version)": "https://www.youtube.com/watch?v=kjb5PsoB0Ug",
+      "Unforgiven": "https://www.youtube.com/watch?v=UnWUmg6fEIw"
     }
   },
   "NewJeans": {
@@ -119,6 +309,107 @@
     }
   },
   "TWICE": {
+    "Between 1&2": {
+      "Basics": "https://www.youtube.com/watch?v=59Z6bDaIQtY",
+      "Brave": "https://www.youtube.com/watch?v=QTy21FWLvqY",
+      "Gone": "https://www.youtube.com/watch?v=eGL-O-vZFMA",
+      "Talk That Talk": "https://www.youtube.com/watch?v=k6jqx9kZgPM",
+      "Trouble": "https://www.youtube.com/watch?v=vm9Lkyp4l9Q",
+      "When We Were Kids": "https://www.youtube.com/watch?v=K8vqtOzTd7w"
+    },
+    "Eyes Wide Open": {
+      "Believer": "https://www.youtube.com/watch?v=UD-NryVdDts",
+      "Bring It Back": "https://www.youtube.com/watch?v=pG1JNdtNNMM",
+      "Depend on You": "https://www.youtube.com/watch?v=ifnLGYQSr_4",
+      "Do What We Like": "https://www.youtube.com/watch?v=Zw2SgJXWP-4",
+      "Go Hard": "https://www.youtube.com/watch?v=VSc74fDej4I",
+      "Handle It": "https://www.youtube.com/watch?v=nNTZw8yvMn8",
+      "Hell in Heaven": "https://www.youtube.com/watch?v=0O18GnTW1CU",
+      "I Can't Stop Me": "https://www.youtube.com/watch?v=CM4CkVFmTds",
+      "Queen": "https://www.youtube.com/watch?v=21BJa_LA9W4",
+      "Shot Clock": "https://www.youtube.com/watch?v=ujy8oFwxRF4",
+      "Up No More": "https://www.youtube.com/watch?v=Qgylz1pLFE0"
+    },
+    "Fancy You": {
+      "Fancy": "https://www.youtube.com/watch?v=kOHB85vDuow",
+      "Girls Like Us": "https://www.youtube.com/watch?v=S7TlMUs9ptk",
+      "Hot": "https://www.youtube.com/watch?v=JOswKXwfJ_s",
+      "Strawberry": "https://www.youtube.com/watch?v=HFD_8hsjyXE",
+      "Stuck in My Head": "https://www.youtube.com/watch?v=k9UXGuoc4lQ",
+      "Turn It Up": "https://www.youtube.com/watch?v=Ssro0ddHe1Y"
+    },
+    "Feel Special": {
+      "21:29": "https://www.youtube.com/watch?v=gsmSi4avq-0",
+      "Breakthrough (Korean version)": "https://www.youtube.com/watch?v=qJXJofDk7Wo",
+      "Feel Special": "https://www.youtube.com/watch?v=3ymwOvzhwHs",
+      "Get Loud": "https://www.youtube.com/watch?v=Kt80per7teY",
+      "Love Foolish": "https://www.youtube.com/watch?v=PeFXRIJXYZo",
+      "Rainbow": "https://www.youtube.com/watch?v=uU8ib9OLrnE",
+      "Trick It": "https://www.youtube.com/watch?v=NNWADYNmENM"
+    },
+    "Formula of Love: O+T=<3": {
+      "1, 3, 2": "https://www.youtube.com/watch?v=xGFEC0hUlnM",
+      "Cactus": "https://www.youtube.com/watch?v=OTHG8RqPSKE",
+      "Candy": "https://www.youtube.com/watch?v=AMRCx2kjv2A",
+      "Cruel": "https://www.youtube.com/watch?v=HQXBAGVSOyY",
+      "Espresso": "https://www.youtube.com/watch?v=kFudXy6hma8",
+      "F.I.L.A. (Fall in Love Again)": "https://www.youtube.com/watch?v=I4xliZW07tk",
+      "Hello": "https://www.youtube.com/watch?v=nhL_Ual1DZk",
+      "Icon": "https://www.youtube.com/watch?v=wfXETdOzYos",
+      "Last Waltz": "https://www.youtube.com/watch?v=sb27EfioKKw",
+      "Moonlight": "https://www.youtube.com/watch?v=Q8nCjQCvWD4",
+      "Push & Pull": "https://www.youtube.com/watch?v=LKHm2N-knDQ",
+      "Real You": "https://www.youtube.com/watch?v=gzOdfzuFJ3E",
+      "Rewind": "https://www.youtube.com/watch?v=kcl1OpkDGHU",
+      "Scientist": "https://www.youtube.com/watch?v=vPwaXytZcgI"
+    },
+    "More & More": {
+      "Don't Call Me Again": "https://www.youtube.com/watch?v=gPQLExipfZ8",
+      "Firework": "https://www.youtube.com/watch?v=lWX3WCF1qwg",
+      "Make Me Go": "https://www.youtube.com/watch?v=3fqDjzbtbG4",
+      "More & More": "https://www.youtube.com/watch?v=mH0_XpSHkZo",
+      "Oxygen": "https://www.youtube.com/watch?v=ssAa1Vf3KTQ",
+      "Shadow": "https://www.youtube.com/watch?v=lUS74hctjZg",
+      "Sweet Summer Day": "https://www.youtube.com/watch?v=qYNnBg2VQWg"
+    },
+    "Page Two": {
+      "Cheer Up": "https://www.youtube.com/watch?v=c7rCyll5AeY",
+      "Precious Love": "https://www.youtube.com/watch?v=IZIUrPNfTH0",
+      "Touchdown": "https://www.youtube.com/watch?v=a2rRdbSRbRM",
+      "Tuk Tok": "https://www.youtube.com/watch?v=OMMSWhLQ2Tg",
+      "Woohoo": "https://www.youtube.com/watch?v=5RrU2KgkK9w"
+    },
+    "Ready to Be": {
+      "Blame It on Me": "https://www.youtube.com/watch?v=Mk8hIPg2dNE",
+      "Crazy Stupid Love": "https://www.youtube.com/watch?v=pupEHRXBU-w",
+      "Got the Thrills": "https://www.youtube.com/watch?v=J0EMiphyUFY",
+      "Moonlight Sunrise": "https://www.youtube.com/watch?v=-38PwJvhDN0",
+      "Set Me Free": "https://www.youtube.com/watch?v=w4cTYnOPdNk",
+      "Wallflower": "https://www.youtube.com/watch?v=VzIAZt8I7t8"
+    },
+    "Signal": {
+      "Eye Eye Eyes": "https://www.youtube.com/watch?v=ahjPcD11Cq4",
+      "Hold Me Tight": "https://www.youtube.com/watch?v=J2O6NZRLz2k",
+      "Signal": "https://www.youtube.com/watch?v=VQtonf1fv_s",
+      "Someone Like Me": "https://www.youtube.com/watch?v=JWRTQAIHVmw",
+      "Three Times a Day": "https://www.youtube.com/watch?v=cykbsxYBwRA"
+    },
+    "Strategy": {
+      "Keeper": "https://www.youtube.com/watch?v=K8oVsiuDlLA",
+      "Kiss My Troubles Away": "https://www.youtube.com/watch?v=mDQqhGH58P0",
+      "Like It Like It": "https://www.youtube.com/watch?v=Z-hpRjpFmmU",
+      "Magical": "https://www.youtube.com/watch?v=nxeUtKHTWYU",
+      "Strategy": "https://www.youtube.com/watch?v=Sz_wWzgh-vQ",
+      "Sweetest Obsession": "https://www.youtube.com/watch?v=lcOz_NEUO0E"
+    },
+    "Taste of Love": {
+      "Alcohol-Free": "https://www.youtube.com/watch?v=XA2YEHn-A8Q",
+      "Baby Blue Love": "https://www.youtube.com/watch?v=KRE5FpVxZVQ",
+      "Conversation": "https://www.youtube.com/watch?v=KwqUdV2hpII",
+      "First Time": "https://www.youtube.com/watch?v=mG1AMqDTOzg",
+      "SOS": "https://www.youtube.com/watch?v=jI_pTD3cy8M",
+      "Scandal": "https://www.youtube.com/watch?v=XfHE--ZzhWQ"
+    },
     "Ten: The Story Goes On": {
       "ATM": "https://www.youtube.com/watch?v=WYMyJmm4IMc",
       "Chess": "https://www.youtube.com/watch?v=7wlDQRd5lGU",
@@ -130,6 +421,14 @@
       "Meeeeee": "https://www.youtube.com/watch?v=vnA8--MCU_A",
       "Move Like That": "https://www.youtube.com/watch?v=LkF528yaz9A",
       "Stone Cold": "https://www.youtube.com/watch?v=kOt4ekUkNvs"
+    },
+    "The Story Begins": {
+      "Candy Boy": "https://www.youtube.com/watch?v=Oae27Y1AlCE",
+      "Do It Again": "https://www.youtube.com/watch?v=kSsAj90BSBk",
+      "Going Crazy": "https://www.youtube.com/watch?v=KNHRIqklQDQ",
+      "Like Ooh-Ahh": "https://www.youtube.com/watch?v=0rtV5esQT6I",
+      "Like a Fool": "https://www.youtube.com/watch?v=sc9AAtx72ms",
+      "Truth": "https://www.youtube.com/watch?v=ChHrGbAueHc"
     },
     "This Is For": {
       "Battitude": "https://www.youtube.com/watch?v=TOic7n-CDd4",
@@ -146,9 +445,84 @@
       "Seesaw": "https://www.youtube.com/watch?v=V-cGPvu1zQE",
       "Talk": "https://www.youtube.com/watch?v=DvflMF6SSJE",
       "This Is For": "https://www.youtube.com/watch?v=eHHQaoEW30Q"
+    },
+    "Twicecoaster: Lane 1": {
+      "1 to 10": "https://www.youtube.com/watch?v=wXlrZpTWKgM",
+      "Jelly Jelly": "https://www.youtube.com/watch?v=xoRUkPR7WeE",
+      "Next Page": "https://www.youtube.com/watch?v=ZLzf7CUGV-k",
+      "One in a Million": "https://www.youtube.com/watch?v=OA41_pkBL50",
+      "Pit-A-Pat": "https://www.youtube.com/watch?v=tAzZysDyKV4",
+      "Ponytail": "https://www.youtube.com/watch?v=nDFHrHf6XtE",
+      "TT": "https://www.youtube.com/watch?v=ePpPVE-GGJw"
+    },
+    "Twicetagram": {
+      "24/7": "https://www.youtube.com/watch?v=2Z1C9rJtUHA",
+      "Ding Dong": "https://www.youtube.com/watch?v=MKapiFDDaGA",
+      "Don't Give Up": "https://www.youtube.com/watch?v=97PCZFThkVM",
+      "FFW": "https://www.youtube.com/watch?v=NGrmg1vBYCU",
+      "Jaljayo Good Night": "https://www.youtube.com/watch?v=WMs-SzOSfzs",
+      "Likey": "https://www.youtube.com/watch?v=V2hlQkVJZhE",
+      "Look at Me": "https://www.youtube.com/watch?v=Q97pvL6GsIA",
+      "Love Line": "https://www.youtube.com/watch?v=-Q2aX-BBjK8",
+      "Missing U": "https://www.youtube.com/watch?v=U9cP8pjmtSs",
+      "Rollin'": "https://www.youtube.com/watch?v=jpvWkizFIEM",
+      "Turtle": "https://www.youtube.com/watch?v=tVv_C2fYStU",
+      "Wow": "https://www.youtube.com/watch?v=ngpGqFCioUI",
+      "You in My Heart": "https://www.youtube.com/watch?v=hoPOCZJv_2M"
+    },
+    "What Is Love?": {
+      "Dejavu": "https://www.youtube.com/watch?v=87nIfxpuipk",
+      "Ho!": "https://www.youtube.com/watch?v=3pcCmShOGes",
+      "Say Yes": "https://www.youtube.com/watch?v=Zup7Y-tUSBs",
+      "Sweet Talker": "https://www.youtube.com/watch?v=ViP0lunO1lE",
+      "What Is Love?": "https://www.youtube.com/watch?v=i0p1bmr0EmE"
+    },
+    "With You-th": {
+      "Bloom": "https://www.youtube.com/watch?v=paEyc77z3B4",
+      "I Got You": "https://www.youtube.com/watch?v=haf67eKF0uo",
+      "New New": "https://www.youtube.com/watch?v=JqEEOtVtBO4",
+      "One Spark": "https://www.youtube.com/watch?v=jCzez_q8si0",
+      "Rush": "https://www.youtube.com/watch?v=gw5uSSsHm6c",
+      "You Get Me": "https://www.youtube.com/watch?v=GzmFNfvKSTY"
+    },
+    "Yes or Yes": {
+      "After Moon": "https://www.youtube.com/watch?v=Cmlhdt2j62s",
+      "BDZ (Korean ver.)": "https://www.youtube.com/watch?v=-tsddqSTkOw",
+      "LaLaLa": "https://www.youtube.com/watch?v=6D1LR9F5j8g",
+      "Say You Love Me": "https://www.youtube.com/watch?v=x2cUrOnaCDg",
+      "Sunset": "https://www.youtube.com/watch?v=_NY6kOB4VVU",
+      "Yes or Yes": "https://www.youtube.com/watch?v=mAKsZ26SabQ",
+      "Young & Wild": "https://www.youtube.com/watch?v=lgT7YKt0syY"
     }
   },
   "aespa": {
+    "Armageddon": {
+      "Armageddon": "https://www.youtube.com/watch?v=nFYwcndNuOY",
+      "Bahama": "https://www.youtube.com/watch?v=44NE7bVKAYc",
+      "Licorice": "https://www.youtube.com/watch?v=Xf4RqFYUpAU",
+      "Live My Life": "https://www.youtube.com/watch?v=YEA1ROHi0Eg",
+      "Long Chat (#♥)": "https://www.youtube.com/watch?v=YX8lbHrDll0",
+      "Melody": "https://www.youtube.com/watch?v=IdxYqQloU4w",
+      "Mine": "https://www.youtube.com/watch?v=SguQN1R1Ojs",
+      "Prologue": "https://www.youtube.com/watch?v=P8Zd56wknlk",
+      "Set the Tone": "https://www.youtube.com/watch?v=8_4Debx0YlQ",
+      "Supernova": "https://www.youtube.com/watch?v=phuiiNCxRMg"
+    },
+    "Drama": {
+      "Don't Blink": "https://www.youtube.com/watch?v=bzX5R8_GqEQ",
+      "Drama": "https://www.youtube.com/watch?v=D8VEhcPeSlc",
+      "Hot Air Balloon": "https://www.youtube.com/watch?v=Rbn56x39OLs",
+      "Trick or Trick": "https://www.youtube.com/watch?v=AvzoFZsShKg",
+      "YOLO": "https://www.youtube.com/watch?v=SsW6Jkf4jQQ",
+      "You": "https://www.youtube.com/watch?v=ug6y1mQbr8s"
+    },
+    "Girls": {
+      "Girls": "https://www.youtube.com/watch?v=dYRITmpFbJ4",
+      "ICU": "https://www.youtube.com/watch?v=aGV_8CYCN3g",
+      "Illusion": "https://www.youtube.com/watch?v=BpCvYeK5hcE",
+      "Life's Too Short": "https://www.youtube.com/watch?v=i2VGa-ETiM4",
+      "Lingo": "https://www.youtube.com/watch?v=rxtdwssXyOs"
+    },
     "Lemonade": {
       "'Til We Die": "https://www.youtube.com/watch?v=1nyc8m12ubc",
       "Bite": "https://www.youtube.com/watch?v=vN4i0sXT2bE",
@@ -160,6 +534,14 @@
       "Shakin'": "https://www.youtube.com/watch?v=z_6467q0lMg",
       "WDA (Whole Different Animal)": "https://www.youtube.com/watch?v=xLAPpTflZmk"
     },
+    "My World": {
+      "'Til We Meet Again": "https://www.youtube.com/watch?v=cWsZCogtH98",
+      "I'm Unhappy": "https://www.youtube.com/watch?v=v3L1XdqGnyI",
+      "Salty & Sweet": "https://www.youtube.com/watch?v=sORkB5o3b6o",
+      "Spicy": "https://www.youtube.com/watch?v=Os_heh8vPfs",
+      "Thirsty": "https://www.youtube.com/watch?v=K8P_p4j9T38",
+      "Welcome to My World": "https://www.youtube.com/watch?v=0xdB_vo4r2c"
+    },
     "Rich Man": {
       "Angel #48": "https://www.youtube.com/watch?v=3DKIs5xvoCY",
       "Bubble": "https://www.youtube.com/watch?v=yzcqGyMxj2s",
@@ -167,9 +549,92 @@
       "Drift": "https://www.youtube.com/watch?v=QubU-i7ial0",
       "Rich Man": "https://www.youtube.com/watch?v=5oQVTnq-UKk",
       "To the Girls": "https://www.youtube.com/watch?v=OOeh9-kViHk"
+    },
+    "Savage": {
+      "Aenergy": "https://www.youtube.com/watch?v=O89_etLjQxE",
+      "I'll Make You Cry": "https://www.youtube.com/watch?v=NBunx0VMvos",
+      "Iconic": "https://www.youtube.com/watch?v=gj-lvvYQdiU",
+      "Lucid Dream": "https://www.youtube.com/watch?v=5DhAts7WcPk",
+      "Savage": "https://www.youtube.com/watch?v=WPdWvnAAurg",
+      "Yeppi Yeppi": "https://www.youtube.com/watch?v=syYqQoE5Rbo"
+    },
+    "Whiplash": {
+      "Flights, Not Feelings": "https://www.youtube.com/watch?v=xBlMiqSGFps",
+      "Just Another Girl": "https://www.youtube.com/watch?v=hZP4khXrMgE",
+      "Kill It": "https://www.youtube.com/watch?v=izXPTHp85q8",
+      "Pink Hoodie": "https://www.youtube.com/watch?v=q6_CfyZgF-s",
+      "Whiplash": "https://www.youtube.com/watch?v=jWQx2f-CErU"
     }
   },
   "i-dle ((G)I-DLE)": {
+    "2": {
+      "7Days": "https://www.youtube.com/watch?v=xk9-O-NmIJo",
+      "Doll": "https://www.youtube.com/watch?v=aa-970O1GEc",
+      "Fate (나는 아픈 건 딱 질색이니까)": "https://www.youtube.com/watch?v=meEbzNv2LoE",
+      "Revenge": "https://www.youtube.com/watch?v=KAymeaEyPr8",
+      "Rollie": "https://www.youtube.com/watch?v=TBrlE7qFx2o",
+      "Super Lady": "https://www.youtube.com/watch?v=6f3RzjXPQwA",
+      "Vision": "https://www.youtube.com/watch?v=zMQ9Mufkwb0",
+      "Wife": "https://www.youtube.com/watch?v=baaNwRAhHBo"
+    },
+    "I Am": {
+      "Don't Text Me": "https://www.youtube.com/watch?v=9qXLfXLluQI",
+      "Hear Me (들어줘요)": "https://www.youtube.com/watch?v=OVivuUWG9Qs",
+      "Latata": "https://www.youtube.com/watch?v=p4RIhcY7V3c",
+      "Maze": "https://www.youtube.com/watch?v=klKKrmRY2R8",
+      "What's in Your House? (알고 싶어)": "https://www.youtube.com/watch?v=ehXwFRCvTa8"
+    },
+    "I Burn": {
+      "Dahlia": "https://www.youtube.com/watch?v=adl0yFg8Ntc",
+      "Hann (Alone in Winter) (한(寒))": "https://www.youtube.com/watch?v=HwC58-_VIpo",
+      "Hwaa (화(火花))": "https://www.youtube.com/watch?v=z3szNvgQxHo",
+      "Lost": "https://www.youtube.com/watch?v=ILmHLmZiVG0",
+      "Moon": "https://www.youtube.com/watch?v=OYtjo3CTAOM",
+      "Where Is Love": "https://www.youtube.com/watch?v=L4WnbelD60E"
+    },
+    "I Feel": {
+      "All Night": "https://www.youtube.com/watch?v=iOoeLYqx3yI",
+      "Allergy": "https://www.youtube.com/watch?v=XZaBkbvteBc",
+      "Lucid": "https://www.youtube.com/watch?v=Bd5950W2b5E",
+      "Paradise": "https://www.youtube.com/watch?v=PCbx5U-S5ec",
+      "Peter Pan (어린 어른)": "https://www.youtube.com/watch?v=ypsaGJzyAjg",
+      "Queencard (퀸카)": "https://www.youtube.com/watch?v=7HDeem-JaSY"
+    },
+    "I Love": {
+      "Dark (X-File)": "https://www.youtube.com/watch?v=uC6tdOZRKms",
+      "Love": "https://www.youtube.com/watch?v=a6Y1GX7wDnA",
+      "Nxde": "https://www.youtube.com/watch?v=fCO7f0SmrDc",
+      "Reset": "https://www.youtube.com/watch?v=2X6aKe3XKBs",
+      "Sculpture (조각품)": "https://www.youtube.com/watch?v=BqUinMr1_yQ"
+    },
+    "I Made": {
+      "Blow Your Mind": "https://www.youtube.com/watch?v=Q8RQiYxsQGk",
+      "Give Me Your (주세요)": "https://www.youtube.com/watch?v=HmUlhIjkPYE",
+      "Put It Straight (싫다고 말해)": "https://www.youtube.com/watch?v=MIAtuJ31l98",
+      "Senorita": "https://www.youtube.com/watch?v=2cevbhEqQF4",
+      "What's Your Name": "https://www.youtube.com/watch?v=v8zTRXCgF1Y"
+    },
+    "I Never Die": {
+      "Already": "https://www.youtube.com/watch?v=_2iwrMT2r5s",
+      "Escape": "https://www.youtube.com/watch?v=7UQ7AVKsYvc",
+      "Liar": "https://www.youtube.com/watch?v=sGEWAOcbMZ0",
+      "Never Stop Me (말리지 마)": "https://www.youtube.com/watch?v=S0HSe_Qk7ZQ",
+      "Polaroid": "https://www.youtube.com/watch?v=SaRWYXkWvZI",
+      "Tomboy": "https://www.youtube.com/watch?v=Jh4QFaPmdss",
+      "Villain Dies": "https://www.youtube.com/watch?v=jYkvghyX_mo"
+    },
+    "I Sway": {
+      "Bloom": "https://www.youtube.com/watch?v=QKhpMrixFco",
+      "Klaxon (클락션)": "https://www.youtube.com/watch?v=rTKqSmX9XhQ",
+      "Last Forever": "https://www.youtube.com/watch?v=docmg0oGpXY",
+      "Neverland": "https://www.youtube.com/watch?v=t0Dox99MAIc"
+    },
+    "I Trust": {
+      "Lion": "https://www.youtube.com/watch?v=6oanIo_2Z4Q",
+      "Luv U (사랑해)": "https://www.youtube.com/watch?v=TzepUKHa9lg",
+      "Maybe": "https://www.youtube.com/watch?v=k8pEDdNUvzI",
+      "Oh My God": "https://www.youtube.com/watch?v=om3n2ni8luE"
+    },
     "We Are": {
       "Chain": "https://www.youtube.com/watch?v=Y9T7Rm9dXxc",
       "Girlfriend": "https://www.youtube.com/watch?v=zKfs2EM8LQ4",

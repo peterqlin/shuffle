@@ -28,7 +28,7 @@ uv run pytest
 
 ## Data
 
-`data/seed.json` holds the 2 most recent studio albums or EPs for 10 groups, taken from English Wikipedia in December 2026. Only main-market releases count, so there are no Japanese albums, single albums or compilations. Track lists are standard editions. `scripts/seed_db.py` drops and rebuilds the SQLite database (`shuffle.db`):
+`data/seed.json` holds every studio album and EP for 10 groups, taken from English Wikipedia in December 2026. Only main-market releases count, so there are no Japanese albums, single albums or compilations. Track lists are standard editions. `scripts/seed_db.py` drops and rebuilds the SQLite database (`shuffle.db`):
 
 - `bands`: `band_id`, `name`, `members`
 - `albums`: `album_id`, `band_id` (references `bands`), `name`, `release_year`

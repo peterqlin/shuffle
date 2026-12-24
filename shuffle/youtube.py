@@ -60,9 +60,32 @@ def recording_tags(title: str) -> set[str]:
     return {q for q in qualifiers if RECORDING_QUALIFIER.match(q)}
 
 
-def youtube_search_url(band_name: str, title: str) -> str:
-    query = f"{search_name(band_name)} {title}"
+def youtube_search_url(band_name: str, title: str, extra: str = "") -> str:
+    query = " ".join(part for part in (search_name(band_name), title, extra) if part)
     return "https://www.youtube.com/results?" + urllib.parse.urlencode({"search_query": query})
+
+
+YOUTUBE_HOSTS = {"youtube.com", "www.youtube.com", "m.youtube.com", "music.youtube.com", "youtu.be"}
+VIDEO_ID = re.compile(r"[\w-]{11}")
+
+
+def video_id(url: str) -> str | None:
+    """The video ID of a YouTube watch, share, Shorts or embed link, or None if it isn't one."""
+    parsed = urllib.parse.urlparse(url.strip())
+    if parsed.hostname not in YOUTUBE_HOSTS:
+        return None
+    if parsed.hostname == "youtu.be":
+        candidate = parsed.path.strip("/")
+    elif parsed.path in ("/watch", "/watch/"):
+        candidate = urllib.parse.parse_qs(parsed.query).get("v", [""])[0]
+    else:
+        parts = parsed.path.strip("/").split("/")
+        candidate = parts[1] if len(parts) == 2 and parts[0] in ("shorts", "embed", "live") else ""
+    return candidate if VIDEO_ID.fullmatch(candidate) else None
+
+
+def watch_url(video_id: str) -> str:
+    return f"https://www.youtube.com/watch?v={video_id}"
 
 
 def title_matches(video_title: str, band_name: str, song_title: str) -> bool:
@@ -133,7 +156,7 @@ def score(entry: dict, band_name: str, title: str) -> int | None:
 
 def is_embeddable(video_id: str) -> bool:
     url = "https://www.youtube.com/oembed?" + urllib.parse.urlencode(
-        {"url": f"https://www.youtube.com/watch?v={video_id}", "format": "json"}
+        {"url": watch_url(video_id), "format": "json"}
     )
     try:
         with urllib.request.urlopen(url, timeout=10) as resp:
@@ -164,5 +187,5 @@ def find_video_url(band_name: str, title: str) -> str | None:
                 ranked.append((-points, position, entry["id"]))
         for _, _, video_id in sorted(ranked):
             if is_embeddable(video_id):
-                return f"https://www.youtube.com/watch?v={video_id}"
+                return watch_url(video_id)
     return None

@@ -1,17 +1,36 @@
+import os
+from dataclasses import replace
+
 import streamlit as st
 
-from shuffle.db import Album, Band, Catalog, connect, ensure_db, list_albums, list_bands, load_catalog
+from shuffle import youtube
+from shuffle.db import (
+    DEFAULT_DB_PATH,
+    DEFAULT_LINKS_PATH,
+    Album,
+    Band,
+    Catalog,
+    Song,
+    connect,
+    ensure_db,
+    list_albums,
+    list_bands,
+    load_catalog,
+    set_youtube_link,
+)
 from shuffle.player import Shuffler
-from shuffle.youtube import youtube_search_url
 from shuffle.youtube_player import youtube_player
+
+DB_PATH = os.environ.get("SHUFFLE_DB_PATH", str(DEFAULT_DB_PATH))
+LINKS_PATH = os.environ.get("SHUFFLE_LINKS_PATH", str(DEFAULT_LINKS_PATH))
 
 st.set_page_config(page_title="Shuffle", layout="centered")
 
 
 @st.cache_data
-def load_data() -> tuple[dict[int, Band], dict[int, Album], Catalog]:
-    ensure_db()
-    conn = connect()
+def load_data(db_path: str, links_path: str) -> tuple[dict[int, Band], dict[int, Album], Catalog]:
+    ensure_db(db_path, links_path=links_path)
+    conn = connect(db_path)
     try:
         bands = {band.band_id: band for band in list_bands(conn)}
         return bands, list_albums(conn), load_catalog(conn)
@@ -24,7 +43,50 @@ def album_label(album_id: int) -> str:
     return f"{album.name} ({album.release_year})" if album.release_year else album.name
 
 
-bands, albums, catalog = load_data()
+def save_video(song: Song, pasted: str) -> str | None:
+    """Store a pasted YouTube link for a song; returns an error message if it can't be used."""
+    vid = youtube.video_id(pasted)
+    if vid is None:
+        return "That doesn't look like a YouTube video link."
+    if not youtube.is_embeddable(vid):
+        return "YouTube doesn't allow that video to play inside other sites. Try a different upload."
+    url = youtube.watch_url(vid)
+    conn = connect(DB_PATH)
+    try:
+        set_youtube_link(conn, song.song_id, url, LINKS_PATH)
+    finally:
+        conn.close()
+    shuffler.replace_song(replace(song, youtube_link=url))
+    load_data.clear()
+    return None
+
+
+def video_replacer(song: Song, band: Band) -> None:
+    if song.youtube_link:
+        st.link_button(
+            "Find another video",
+            youtube.youtube_search_url(band.name, song.name, "official audio"),
+            help="Opens a YouTube search in a new tab. Copy the link of the video you want and paste it below.",
+        )
+    with st.form(key=f"replace-video-{song.song_id}", clear_on_submit=True, border=False):
+        field, save = st.columns([5, 1], vertical_alignment="bottom")
+        pasted = field.text_input(
+            "Replace video" if song.youtube_link else "Add a video",
+            placeholder="Paste a YouTube link",
+        )
+        submitted = save.form_submit_button("Save", use_container_width=True)
+    if submitted and pasted.strip():
+        error = save_video(song, pasted)
+        if error:
+            st.error(error)
+        else:
+            st.session_state.video_saved = song.song_id
+            st.rerun()
+    if st.session_state.pop("video_saved", None) == song.song_id:
+        st.success("Video saved.")
+
+
+bands, albums, catalog = load_data(DB_PATH, LINKS_PATH)
 
 if "shuffler" not in st.session_state:
     st.session_state.shuffler = Shuffler(catalog)
@@ -61,7 +123,8 @@ def now_playing_screen() -> None:
             if ended is not None and shuffler.song_ended(ended):
                 st.rerun()
         else:
-            st.markdown(f"[Search for a video]({youtube_search_url(band.name, song.name)})")
+            st.markdown(f"[Search for a video]({youtube.youtube_search_url(band.name, song.name)})")
+        video_replacer(song, band)
 
     st.write("What next?")
     col1, col2, col3 = st.columns(3)

@@ -16,6 +16,7 @@ from shuffle.db import (
     populate_youtube_links,
     save_links,
     seed,
+    set_youtube_link,
 )
 
 
@@ -51,6 +52,45 @@ def test_populate_only_looks_up_missing_links(conn, tmp_path):
     looked_up = []
     populate_youtube_links(conn, lambda b, t: looked_up.append(t), links_path)
     assert looked_up == ["Tally"]
+
+
+def test_set_youtube_link_updates_db_and_cache(conn, tmp_path):
+    links_path = tmp_path / "links.json"
+    song_id = conn.execute("SELECT song_id FROM songs WHERE name = 'Tally'").fetchone()[0]
+    url = "https://www.youtube.com/watch?v=VQo4hyWfBQ4"
+
+    set_youtube_link(conn, song_id, url, links_path)
+
+    assert conn.execute("SELECT youtube_link FROM songs WHERE song_id = ?", (song_id,)).fetchone()[0] == url
+    assert load_links(links_path)["BLACKPINK"]["Born Pink"]["Tally"] == url
+
+
+def test_set_youtube_link_survives_rebuild(conn, tmp_path):
+    links_path = tmp_path / "links.json"
+    song_id = conn.execute("SELECT song_id FROM songs WHERE name = 'Tally'").fetchone()[0]
+    url = "https://www.youtube.com/watch?v=VQo4hyWfBQ4"
+    set_youtube_link(conn, song_id, url, links_path)
+
+    seed(conn, links_path=links_path)
+
+    assert conn.execute("SELECT youtube_link FROM songs WHERE name = 'Tally'").fetchone()[0] == url
+
+
+def test_set_youtube_link_replaces_only_that_song(conn, tmp_path):
+    links_path = tmp_path / "links.json"
+    populate_youtube_links(conn, fake_finder, links_path)
+    before = dict(conn.execute("SELECT song_id, youtube_link FROM songs").fetchall())
+    song_id = next(iter(before))
+
+    set_youtube_link(conn, song_id, "https://www.youtube.com/watch?v=VQo4hyWfBQ4", links_path)
+
+    after = dict(conn.execute("SELECT song_id, youtube_link FROM songs").fetchall())
+    assert {k for k in before if before[k] != after[k]} == {song_id}
+
+
+def test_set_youtube_link_unknown_song(conn, tmp_path):
+    with pytest.raises(KeyError):
+        set_youtube_link(conn, 999_999, "https://www.youtube.com/watch?v=VQo4hyWfBQ4", tmp_path / "links.json")
 
 
 def test_seed_applies_cached_links(tmp_path):

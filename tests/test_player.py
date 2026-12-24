@@ -1,4 +1,5 @@
 import random
+from dataclasses import replace
 
 import pytest
 
@@ -123,6 +124,35 @@ def test_song_ended_advances_only_for_current_song(shuffler):
     assert nxt is shuffler.current and nxt != first
     assert shuffler.song_ended(first.song_id) is None
     assert len(shuffler.history) == 2
+
+
+def test_replace_song_updates_every_copy(shuffler):
+    first = shuffler.start(1)
+    shuffler.same_album()
+    shuffler.same_album()
+    current = shuffler.current
+    updated = replace(current, youtube_link="https://www.youtube.com/watch?v=VQo4hyWfBQ4")
+
+    shuffler.replace_song(updated)
+
+    assert shuffler.current == updated
+    assert shuffler.history[-1] == updated
+    assert updated in shuffler.catalog[1][current.album_id]
+    assert current not in shuffler.catalog[1][current.album_id]
+    assert shuffler.history[0] == first
+
+
+def test_replace_song_keeps_queue_order(shuffler):
+    shuffler.start(1)
+    key = (1, shuffler.current.album_id)
+    queued = list(shuffler.queues[key])
+    target = queued[0]
+    updated = replace(target, youtube_link="https://www.youtube.com/watch?v=VQo4hyWfBQ4")
+
+    shuffler.replace_song(updated)
+
+    assert [s.song_id for s in shuffler.queues[key]] == [s.song_id for s in queued]
+    assert shuffler.same_album() == updated
 
 
 def test_song_ended_before_start_does_nothing(shuffler):

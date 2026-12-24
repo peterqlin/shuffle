@@ -154,6 +154,28 @@ def populate_youtube_links(
     return found, len(rows) - found
 
 
+def set_youtube_link(
+    conn: sqlite3.Connection, song_id: int, url: str, links_path: Path | str = DEFAULT_LINKS_PATH
+) -> None:
+    """Point a song at a different video, in the DB and in the links cache so a rebuild keeps it."""
+    row = conn.execute(
+        """SELECT b.name, a.name, s.name
+           FROM songs s
+           JOIN albums a USING (album_id)
+           JOIN bands b ON b.band_id = a.band_id
+           WHERE s.song_id = ?""",
+        (song_id,),
+    ).fetchone()
+    if row is None:
+        raise KeyError(f"no song with song_id {song_id}")
+    band_name, album_name, song_name = row
+    with conn:
+        conn.execute("UPDATE songs SET youtube_link = ? WHERE song_id = ?", (url, song_id))
+    links = load_links(links_path)
+    links.setdefault(band_name, {}).setdefault(album_name, {})[song_name] = url
+    save_links(links, links_path)
+
+
 def ensure_db(
     db_path: Path | str = DEFAULT_DB_PATH,
     seed_path: Path | str = DEFAULT_SEED_PATH,

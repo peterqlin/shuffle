@@ -67,6 +67,21 @@ class Shuffler:
         others = [b for b in bands if b != current.band_id] or bands
         return self.start(self.rng.choice(others))
 
+    def replace_song(self, song: Song) -> None:
+        """Swap in an updated copy of a song (e.g. a new youtube_link) everywhere it's held."""
+
+        def swap(held: Song) -> Song:
+            return song if held.song_id == song.song_id else held
+
+        album = self.catalog[song.band_id][song.album_id]
+        album[:] = [swap(s) for s in album]
+        for key, queue in self.queues.items():
+            self.queues[key] = deque(swap(s) for s in queue)
+        self.last_played = {key: swap(s) for key, s in self.last_played.items()}
+        self.history = [swap(s) for s in self.history]
+        if self.current is not None:
+            self.current = swap(self.current)
+
     def auto_next(self) -> Song:
         """Pick one of the three options at random, weighted by AUTO_NEXT_WEIGHTS."""
         self._require_current()

@@ -45,4 +45,6 @@ During setup, each song's `youtube_link` is filled in automatically by `shuffle/
 - it isn't an alternate version: sped up, remix, live, instrumental, another language and similar are rejected, while visual-only variants (member or performance versions, visualizers) are allowed but ranked lower;
 - YouTube allows it to be embedded.
 
+To swap a video by hand, use the box under the player. **Find another video** opens a YouTube search for the song's official audio in a new tab. Paste the link you want and press **Save**. The link must be a YouTube video that can be embedded. It's saved to `songs.youtube_link` and to the links cache, so rebuilding the database keeps it. Songs without a video show the same box, labelled "Add a video".
+
 Results are cached in `data/youtube_links.json`, so rebuilding the database doesn't search again. Only songs that are missing a link are looked up. To redo a song's lookup, delete its entry from the cache and run `scripts/seed_db.py`.

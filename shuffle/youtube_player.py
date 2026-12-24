@@ -5,12 +5,10 @@ reruns with a new song, the existing player loads the new video instead of being
 rebuilt, so playback continues in an iframe the browser has already let play sound.
 """
 
-import re
-from urllib.parse import parse_qs, urlparse
-
 import streamlit as st
 
 from shuffle.db import Song
+from shuffle.youtube import video_id
 
 PLAYER_WIDTH = 400
 PLAYER_HEIGHT = 225
@@ -47,7 +45,7 @@ export default function (component) {
     }
     host.onEnded = () => setTriggerValue("ended", host.songId);
 
-    if (host.songId !== songId) {
+    if (host.songId !== songId || host.videoId !== videoId) {
         host.songId = songId;
         host.videoId = videoId;
         if (host.ready) {
@@ -89,15 +87,6 @@ export default function (component) {
 """
 
 _component = st.components.v2.component("shuffle_youtube_player", js=JS, isolate_styles=False)
-
-
-def video_id(url: str) -> str | None:
-    parsed = urlparse(url)
-    if parsed.hostname == "youtu.be":
-        candidate = parsed.path.lstrip("/")
-    else:
-        candidate = parse_qs(parsed.query).get("v", [""])[0]
-    return candidate if re.fullmatch(r"[\w-]{11}", candidate) else None
 
 
 def youtube_player(song: Song, key: str) -> int | None:

@@ -3,7 +3,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from shuffle.db import DEFAULT_DB_PATH, connect, seed  # noqa: E402
+from shuffle.db import DEFAULT_DB_PATH, connect, populate_youtube_links, seed  # noqa: E402
+
+
+def report(band_name: str, title: str, url: str | None) -> None:
+    print(f"  {'ok  ' if url else 'MISS'} {band_name} - {title}: {url or 'no embeddable video found'}")
 
 
 def main() -> None:
@@ -13,9 +17,13 @@ def main() -> None:
         bands, albums, songs = conn.execute(
             "SELECT COUNT(DISTINCT band_id), COUNT(DISTINCT band_id || '|' || album), COUNT(*) FROM songs"
         ).fetchone()
+        print(f"Seeded {DEFAULT_DB_PATH}: {bands} bands, {albums} albums, {songs} songs")
+        print("Looking up YouTube videos for songs not in the links cache...")
+        found, missing = populate_youtube_links(conn, on_result=report)
+        linked = conn.execute("SELECT COUNT(*) FROM songs WHERE youtube_link IS NOT NULL").fetchone()[0]
     finally:
         conn.close()
-    print(f"Seeded {DEFAULT_DB_PATH}: {bands} bands, {albums} albums, {songs} songs")
+    print(f"Found {found} new videos; {linked}/{songs} songs have a video, {missing} without.")
 
 
 if __name__ == "__main__":

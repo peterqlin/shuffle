@@ -2,6 +2,9 @@ import streamlit as st
 
 from shuffle.db import Band, Catalog, connect, ensure_db, list_bands, load_catalog
 from shuffle.player import Shuffler
+from shuffle.youtube import youtube_search_url
+
+PLAYER_WIDTH = 400
 
 st.set_page_config(page_title="Shuffle", layout="centered")
 
@@ -50,9 +53,9 @@ def now_playing_screen() -> None:
         if band.members:
             st.caption(f"Members: {band.members}")
         if song.youtube_link:
-            st.link_button("Watch on YouTube", song.youtube_link)
+            st.video(song.youtube_link, autoplay=True, width=PLAYER_WIDTH)
         else:
-            st.caption("No video yet")
+            st.markdown(f"[Search for a video]({youtube_search_url(band.name, song.title)})")
 
     st.write("What next?")
     col1, col2, col3 = st.columns(3)

@@ -3,7 +3,10 @@ name = "shuffle"
 version = "0.1.0"
 description = "Shuffle through K-pop girl group albums, one song at a time."
 requires-python = ">=3.11"
-dependencies = ["streamlit>=1.40"]
+dependencies = [
+    "streamlit>=1.40",
+    "yt-dlp>=2026.12.12",
+]
 
 [dependency-groups]
 dev = ["pytest>=8"]

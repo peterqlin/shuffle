@@ -1,0 +1,104 @@
+{
+  "bands": [
+    {
+      "name": "BLACKPINK",
+      "members": "Jisoo, Jennie, Rosé, Lisa",
+      "albums": [
+        {"title": "Deadline", "type": "EP", "released": "2026-02-27",
+         "tracks": ["Jump", "Go", "Me and My", "Champion", "Fxxxboy"]},
+        {"title": "Born Pink", "type": "studio", "released": "2022-09-16",
+         "tracks": ["Pink Venom", "Shut Down", "Typa Girl", "Yeah Yeah Yeah", "Hard to Love", "The Happiest Girl", "Tally", "Ready for Love"]}
+      ]
+    },
+    {
+      "name": "ITZY",
+      "members": "Yeji, Lia, Ryujin, Chaeryeong, Yuna",
+      "albums": [
+        {"title": "Motto", "type": "EP", "released": "2026-05-18",
+         "tracks": ["Motto", "Glitch", "You and I", "Pocket", "Asylum", "Look", "Undefined", "Tangerine"]},
+        {"title": "Tunnel Vision", "type": "EP", "released": "2025-11-10",
+         "tracks": ["Focus", "Tunnel Vision", "DYT", "Flicker", "Nocturne", "8-bit Heart"]}
+      ]
+    },
+    {
+      "name": "BABYMONSTER",
+      "members": "Ruka, Pharita, Asa, Ahyeon, Rami, Rora, Chiquita",
+      "albums": [
+        {"title": "Choom", "type": "EP", "released": "2026-05-04",
+         "tracks": ["Moon", "Choom (춤)", "I Like It", "Locked In"]},
+        {"title": "We Go Up", "type": "EP", "released": "2025-10-10",
+         "tracks": ["We Go Up", "Psycho", "Supa Dupa Luv", "Wild"]}
+      ]
+    },
+    {
+      "name": "KATSEYE",
+      "members": "Daniela, Lara, Manon, Megan, Sophia, Yoonchae",
+      "albums": [
+        {"title": "Wild", "type": "EP", "released": "2026-08-14",
+         "tracks": ["Pinky Up", "Animal", "Hootie Frutti", "Bel Air", "That Way"]},
+        {"title": "Beautiful Chaos", "type": "EP", "released": "2025-06-27",
+         "tracks": ["Gnarly", "Gabriela", "Gameboy", "Mean Girls", "M.I.A"]}
+      ]
+    },
+    {
+      "name": "ILLIT",
+      "members": "Yunah, Minju, Moka, Wonhee, Iroha",
+      "albums": [
+        {"title": "Break Even", "type": "EP", "released": "2026-10-26",
+         "tracks": ["Super in Love", "More", "You're Under Arrest", "Pop"]},
+        {"title": "Mamihlapinatapai", "type": "EP", "released": "2026-04-30",
+         "tracks": ["GRWM (Get Ready With Me)", "It's Me", "Paw, Paw!", "Mamihlapinatapai", "Love, Older You"]}
+      ]
+    },
+    {
+      "name": "aespa",
+      "members": "Karina, Giselle, Winter, Ningning",
+      "albums": [
+        {"title": "Lemonade", "type": "studio", "released": "2026-05-29",
+         "tracks": ["WDA (Whole Different Animal)", "Lemonade", "Shakin'", "Can't Help Myself", "Camouflage", "Bite", "Switchblade", "Roll", "My Plan", "'Til We Die"]},
+        {"title": "Rich Man", "type": "EP", "released": "2025-09-05",
+         "tracks": ["Rich Man", "Drift", "Bubble", "Count on Me", "Angel #48", "To the Girls"]}
+      ]
+    },
+    {
+      "name": "TWICE",
+      "members": "Nayeon, Jeongyeon, Momo, Sana, Jihyo, Mina, Dahyun, Chaeyoung, Tzuyu",
+      "albums": [
+        {"title": "Ten: The Story Goes On", "type": "studio", "released": "2025-10-10",
+         "tracks": ["Me+You", "Meeeeee", "Fix a Drink", "Move Like That", "Decaffeinated", "ATM", "Stone Cold", "Chess", "In My Room", "Dive In"]},
+        {"title": "This Is For", "type": "studio", "released": "2025-07-11",
+         "tracks": ["Four", "This Is For", "Options", "Mars", "Right Hand Girl", "Peach Gelato", "Hi Hello", "Battitude", "Dat Ahh Dat Ooh", "Let Love Go", "G.O.A.T.", "Talk", "Seesaw", "Heartbreak Avenue"]}
+      ]
+    },
+    {
+      "name": "LE SSERAFIM",
+      "members": "Sakura, Kim Chaewon, Huh Yunjin, Kazuha, Hong Eunchae",
+      "albums": [
+        {"title": "Pureflow Pt. 1", "type": "studio", "released": "2026-05-22",
+         "tracks": ["Pureflow", "Boompala", "Celebration", "Creatures", "Iffy Iffy", "Need Your Company", "Sonder", "Saki", "Irony", "Trust Exercise", "Liminal Space"]},
+        {"title": "Hot", "type": "EP", "released": "2025-03-14",
+         "tracks": ["Born Fire", "Hot", "Come Over", "Ash", "So Cynical (Badum)"]}
+      ]
+    },
+    {
+      "name": "NewJeans",
+      "members": "Minji, Hanni, Haerin, Hyein",
+      "albums": [
+        {"title": "Get Up", "type": "EP", "released": "2023-07-21",
+         "tracks": ["New Jeans", "Super Shy", "ETA", "Cool with You", "Get Up", "ASAP"]},
+        {"title": "New Jeans", "type": "EP", "released": "2022-08-01",
+         "tracks": ["Attention", "Hype Boy", "Cookie", "Hurt"]}
+      ]
+    },
+    {
+      "name": "i-dle ((G)I-DLE)",
+      "members": "Miyeon, Minnie, Soyeon, Yuqi, Shuhua",
+      "albums": [
+        {"title": "We Made", "type": "EP", "released": "2026-07-06",
+         "tracks": ["Mono", "Gimme Dat Love", "Morning", "Crow", "Love Is Pain"]},
+        {"title": "We Are", "type": "EP", "released": "2025-05-19",
+         "tracks": ["Good Thing", "Girlfriend", "Love Tease", "Chain", "Unstoppable", "If You Want"]}
+      ]
+    }
+  ]
+}

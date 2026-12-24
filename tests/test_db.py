@@ -37,9 +37,9 @@ def test_populate_fills_links_and_cache(conn, tmp_path):
     total = conn.execute("SELECT COUNT(*) FROM songs").fetchone()[0]
     assert (found, missing) == (total - 1, 1)
 
-    tally = conn.execute("SELECT youtube_link FROM songs WHERE title = 'Tally'").fetchone()[0]
+    tally = conn.execute("SELECT youtube_link FROM songs WHERE name = 'Tally'").fetchone()[0]
     assert tally is None
-    venom = conn.execute("SELECT youtube_link FROM songs WHERE title = 'Pink Venom'").fetchone()[0]
+    venom = conn.execute("SELECT youtube_link FROM songs WHERE name = 'Pink Venom'").fetchone()[0]
     assert venom == fake_finder("BLACKPINK", "Pink Venom")
     assert load_links(links_path)["BLACKPINK"]["Born Pink"]["Pink Venom"] == venom
     assert "Tally" not in load_links(links_path)["BLACKPINK"]["Born Pink"]
@@ -58,7 +58,7 @@ def test_seed_applies_cached_links(tmp_path):
     save_links({"ITZY": {"Motto": {"Glitch": "https://www.youtube.com/watch?v=abcdefghijk"}}}, links_path)
     c = connect(tmp_path / "cached.db")
     seed(c, links_path=links_path)
-    rows = c.execute("SELECT title FROM songs WHERE youtube_link IS NOT NULL").fetchall()
+    rows = c.execute("SELECT name FROM songs WHERE youtube_link IS NOT NULL").fetchall()
     c.close()
     assert rows == [("Glitch",)]
 
@@ -111,22 +111,22 @@ def test_seed_is_idempotent(conn):
 
 def test_songs_have_no_band_column(conn):
     columns = [row[1] for row in conn.execute("PRAGMA table_info(songs)")]
-    assert columns == ["song_id", "title", "album_id", "youtube_link"]
+    assert columns == ["song_id", "name", "album_id", "youtube_link"]
 
 
 def test_album_foreign_key_enforced(conn):
     with pytest.raises(sqlite3.IntegrityError):
-        conn.execute("INSERT INTO songs (title, album_id) VALUES ('x', 9999)")
+        conn.execute("INSERT INTO songs (name, album_id) VALUES ('x', 9999)")
 
 
 @pytest.mark.parametrize(
     "values",
     ["(NULL, 1)", "('x', NULL)"],
-    ids=["title", "album_id"],
+    ids=["name", "album_id"],
 )
-def test_title_and_album_id_not_null(conn, values):
+def test_name_and_album_id_not_null(conn, values):
     with pytest.raises(sqlite3.IntegrityError):
-        conn.execute(f"INSERT INTO songs (title, album_id) VALUES {values}")
+        conn.execute(f"INSERT INTO songs (name, album_id) VALUES {values}")
 
 
 def test_albums_hold_band_name_and_release_year(conn):
@@ -155,9 +155,9 @@ def test_catalog_takes_band_from_album(conn):
 
 def test_songs_point_at_their_album(conn):
     rows = conn.execute(
-        """SELECT b.name, a.name, a.release_year, s.title
+        """SELECT b.name, a.name, a.release_year, s.name
            FROM songs s JOIN albums a USING (album_id) JOIN bands b USING (band_id)
-           WHERE s.title = 'Pink Venom'"""
+           WHERE s.name = 'Pink Venom'"""
     ).fetchall()
     assert rows == [("BLACKPINK", "Born Pink", 2022, "Pink Venom")]
 

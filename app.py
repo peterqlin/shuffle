@@ -52,7 +52,7 @@ def now_playing_screen() -> None:
 
     with st.container(border=True):
         st.caption("NOW PLAYING")
-        st.header(song.title)
+        st.header(song.name)
         st.markdown(f"**{band.name}** · *{album_label(song.album_id)}*")
         if band.members:
             st.caption(f"Members: {band.members}")
@@ -61,7 +61,7 @@ def now_playing_screen() -> None:
             if ended is not None and shuffler.song_ended(ended):
                 st.rerun()
         else:
-            st.markdown(f"[Search for a video]({youtube_search_url(band.name, song.title)})")
+            st.markdown(f"[Search for a video]({youtube_search_url(band.name, song.name)})")
 
     st.write("What next?")
     col1, col2, col3 = st.columns(3)
@@ -84,7 +84,7 @@ def now_playing_screen() -> None:
 
     with st.expander(f"History ({len(shuffler.history)})"):
         for i, played in enumerate(reversed(shuffler.history), start=1):
-            st.markdown(f"{i}. **{played.title}** — {bands[played.band_id].name}, *{album_label(played.album_id)}*")
+            st.markdown(f"{i}. **{played.name}** — {bands[played.band_id].name}, *{album_label(played.album_id)}*")
 
 
 if shuffler.current is None:

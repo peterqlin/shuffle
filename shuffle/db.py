@@ -9,7 +9,7 @@ DEFAULT_DB_PATH = ROOT / "shuffle.db"
 DEFAULT_SEED_PATH = ROOT / "data" / "seed.json"
 DEFAULT_LINKS_PATH = ROOT / "data" / "youtube_links.json"
 
-SCHEMA_VERSION = 4
+SCHEMA_VERSION = 5
 
 SCHEMA = f"""
 DROP TABLE IF EXISTS songs;
@@ -31,7 +31,7 @@ CREATE TABLE albums (
 
 CREATE TABLE songs (
     song_id      INTEGER PRIMARY KEY,
-    title        TEXT NOT NULL,
+    name         TEXT NOT NULL,
     album_id     INTEGER NOT NULL REFERENCES albums(album_id),
     youtube_link TEXT
 );
@@ -61,7 +61,7 @@ class Song:
 
     song_id: int
     band_id: int
-    title: str
+    name: str
     album_id: int
     youtube_link: str | None
 
@@ -113,7 +113,7 @@ def seed(
                 ).lastrowid
                 album_links = band_links.get(album["title"], {})
                 conn.executemany(
-                    "INSERT INTO songs (title, album_id, youtube_link) VALUES (?, ?, ?)",
+                    "INSERT INTO songs (name, album_id, youtube_link) VALUES (?, ?, ?)",
                     [(track, album_id, album_links.get(track)) for track in album["tracks"]],
                 )
 
@@ -132,7 +132,7 @@ def populate_youtube_links(
         from shuffle.youtube import find_video_url as finder
 
     rows = conn.execute(
-        """SELECT s.song_id, b.name, a.name, s.title
+        """SELECT s.song_id, b.name, a.name, s.name
            FROM songs s
            JOIN albums a USING (album_id)
            JOIN bands b ON b.band_id = a.band_id
@@ -140,16 +140,16 @@ def populate_youtube_links(
     ).fetchall()
     links = load_links(links_path)
     found = 0
-    for song_id, band_name, album, title in rows:
-        url = finder(band_name, title)
+    for song_id, band_name, album_name, song_name in rows:
+        url = finder(band_name, song_name)
         if on_result:
-            on_result(band_name, title, url)
+            on_result(band_name, song_name, url)
         if url is None:
             continue
         found += 1
         with conn:
             conn.execute("UPDATE songs SET youtube_link = ? WHERE song_id = ?", (url, song_id))
-        links.setdefault(band_name, {}).setdefault(album, {})[title] = url
+        links.setdefault(band_name, {}).setdefault(album_name, {})[song_name] = url
         save_links(links, links_path)
     return found, len(rows) - found
 
@@ -193,7 +193,7 @@ def list_albums(conn: sqlite3.Connection) -> dict[int, Album]:
 def load_catalog(conn: sqlite3.Connection) -> Catalog:
     catalog: Catalog = {}
     rows = conn.execute(
-        """SELECT s.song_id, a.band_id, s.title, s.album_id, s.youtube_link
+        """SELECT s.song_id, a.band_id, s.name, s.album_id, s.youtube_link
            FROM songs s JOIN albums a USING (album_id)
            ORDER BY s.song_id"""
     ).fetchall()

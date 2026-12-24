@@ -52,7 +52,7 @@ def test_full_flow():
     at = click(at, "Start")
     song = now_playing(at)
     assert song.band_id == 2
-    assert at.header[0].value == song.title
+    assert at.header[0].value == song.name
     assert_player_shows_current_song(at)
 
     at = click(at, "Another song from this album")

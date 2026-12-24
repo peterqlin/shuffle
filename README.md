@@ -32,7 +32,7 @@ uv run pytest
 
 - `bands`: `band_id`, `name`, `members`
 - `albums`: `album_id`, `band_id` (references `bands`), `name`, `release_year`
-- `songs`: `song_id`, `title`, `album_id` (references `albums`), `youtube_link`. A song's band is its album's band.
+- `songs`: `song_id`, `name`, `album_id` (references `albums`), `youtube_link`. A song's band is its album's band.
 
 The schema version is stored in `PRAGMA user_version`. If the app finds an older `shuffle.db`, it rebuilds it from the seed file and the links cache.
 

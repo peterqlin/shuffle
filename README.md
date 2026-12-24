@@ -6,7 +6,11 @@ Proof of concept: pick a K-pop girl group and Shuffle plays a random song from o
 2. **Different album**: the next song from another of the group's albums.
 3. **Different band**: a random song from a random album of a different group.
 
-Each choice starts the next song right away. If a song has no video, the player is replaced by a "Search for a video" link to YouTube search results.
+Each choice starts the next song right away. When a song finishes on its own, Shuffle picks the next one for you: option 1 60% of the time, option 2 30% and option 3 10% (`AUTO_NEXT_WEIGHTS` in `shuffle/player.py`).
+
+If a song has no video, the player is replaced by a "Search for a video" link to YouTube search results. Those songs can't end on their own, so pick an option to move on.
+
+The player (`shuffle/youtube_player.py`) is a Streamlit custom component that uses YouTube's IFrame API so it can report when a video ends. One player is kept for the session and loads each new video in place.
 
 ## Run
 

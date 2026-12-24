@@ -1,6 +1,9 @@
+import json
 from dataclasses import replace
 
 from streamlit.testing.v1 import AppTest
+
+from shuffle.youtube_player import video_id
 
 
 def click(at: AppTest, label: str) -> AppTest:
@@ -12,15 +15,20 @@ def now_playing(at: AppTest):
     return at.session_state.shuffler.current
 
 
+def players(at: AppTest):
+    return [el for el in at.get("bidi_component") if el.proto.component_name == "shuffle_youtube_player"]
+
+
 def assert_player_shows_current_song(at: AppTest) -> None:
     song = now_playing(at)
-    videos = at.get("video")
+    found = players(at)
     if song.youtube_link:
-        assert len(videos) == 1
-        assert videos[0].proto.url.endswith(song.youtube_link.split("v=")[1])
-        assert videos[0].proto.autoplay
+        assert len(found) == 1
+        data = json.loads(found[0].proto.json)
+        assert data["songId"] == song.song_id
+        assert data["videoId"] == video_id(song.youtube_link)
     else:
-        assert not videos
+        assert not found
         assert any("Search for a video" in m.value for m in at.markdown)
 
 
@@ -38,7 +46,7 @@ def test_song_without_video_shows_search_link():
 def test_full_flow():
     at = AppTest.from_file("../app.py").run()
     assert not at.exception
-    assert not at.get("video")
+    assert not players(at)
     at.selectbox[0].select(2)
 
     at = click(at, "Start")

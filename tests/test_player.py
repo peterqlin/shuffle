@@ -3,7 +3,7 @@ import random
 import pytest
 
 from shuffle.db import Song
-from shuffle.player import Shuffler
+from shuffle.player import AUTO_NEXT_WEIGHTS, Shuffler
 
 
 def make_catalog() -> dict:
@@ -90,6 +90,43 @@ def test_history_records_every_play(shuffler):
     shuffler.different_band()
     assert len(shuffler.history) == 3
     assert shuffler.history[-1] == shuffler.current
+
+
+def test_auto_next_follows_60_30_10_weights(shuffler, monkeypatch):
+    shuffler.start(1)
+    counts = {name: 0 for name in AUTO_NEXT_WEIGHTS}
+    for name in counts:
+        monkeypatch.setattr(shuffler, name, lambda name=name: counts.__setitem__(name, counts[name] + 1))
+    trials = 20_000
+    for _ in range(trials):
+        shuffler.auto_next()
+    for name, weight in AUTO_NEXT_WEIGHTS.items():
+        assert counts[name] / trials == pytest.approx(weight / 100, abs=0.015)
+    assert list(AUTO_NEXT_WEIGHTS.values()) == [60, 30, 10]
+
+
+def test_auto_next_plays_a_real_next_song(shuffler):
+    shuffler.start(1)
+    for _ in range(100):
+        before = shuffler.current
+        after = shuffler.auto_next()
+        assert after is shuffler.current
+        only_song = len(shuffler.catalog[before.band_id][before.album]) == 1
+        assert after != before or only_song
+
+
+def test_song_ended_advances_only_for_current_song(shuffler):
+    first = shuffler.start(1)
+    assert shuffler.song_ended(first.song_id + 1000) is None
+    assert shuffler.current == first
+    nxt = shuffler.song_ended(first.song_id)
+    assert nxt is shuffler.current and nxt != first
+    assert shuffler.song_ended(first.song_id) is None
+    assert len(shuffler.history) == 2
+
+
+def test_song_ended_before_start_does_nothing(shuffler):
+    assert shuffler.song_ended(1) is None
 
 
 def test_options_require_start(shuffler):

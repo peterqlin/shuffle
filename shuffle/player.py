@@ -3,6 +3,8 @@ from collections import deque
 
 from shuffle.db import Catalog, Song
 
+AUTO_NEXT_WEIGHTS = {"same_album": 60, "different_album": 30, "different_band": 10}
+
 
 class Shuffler:
     """Keeps one shuffled queue per album and moves through them."""
@@ -64,3 +66,15 @@ class Shuffler:
         bands = sorted(self.catalog)
         others = [b for b in bands if b != current.band_id] or bands
         return self.start(self.rng.choice(others))
+
+    def auto_next(self) -> Song:
+        """Pick one of the three options at random, weighted by AUTO_NEXT_WEIGHTS."""
+        self._require_current()
+        option = self.rng.choices(list(AUTO_NEXT_WEIGHTS), weights=list(AUTO_NEXT_WEIGHTS.values()))[0]
+        return getattr(self, option)()
+
+    def song_ended(self, song_id: int) -> Song | None:
+        """Auto-play the next song if the song that ended is still the one playing."""
+        if self.current is None or self.current.song_id != song_id:
+            return None
+        return self.auto_next()

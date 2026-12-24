@@ -103,7 +103,7 @@ def test_seed_applies_cached_links(tmp_path):
     assert rows == [("Glitch",)]
 
 
-def test_ensure_db_builds_and_populates_once(tmp_path):
+def test_ensure_db_builds_once_and_retries_only_missing_songs(tmp_path):
     db_path, links_path = tmp_path / "new.db", tmp_path / "links.json"
     calls = []
 
@@ -113,12 +113,30 @@ def test_ensure_db_builds_and_populates_once(tmp_path):
 
     ensure_db(db_path, links_path=links_path, finder=finder)
     first_run = len(calls)
-    ensure_db(db_path, links_path=links_path, finder=finder)
-    assert first_run > 0 and len(calls) == first_run
     c = connect(db_path)
-    missing = c.execute("SELECT COUNT(*) FROM songs WHERE youtube_link IS NULL").fetchone()[0]
+    missing = [row[0] for row in c.execute("SELECT name FROM songs WHERE youtube_link IS NULL")]
     c.close()
-    assert missing == 1
+    assert first_run > 0 and len(missing) == 1
+
+    ensure_db(db_path, links_path=links_path, finder=finder)
+    assert calls[first_run:] == missing
+
+
+def test_ensure_db_fills_gaps_without_replacing_saved_links(tmp_path):
+    db_path, links_path = tmp_path / "new.db", tmp_path / "links.json"
+    ensure_db(db_path, links_path=links_path, finder=lambda band_name, title: None)
+    c = connect(db_path)
+    song_id = c.execute("SELECT song_id FROM songs ORDER BY song_id LIMIT 1").fetchone()[0]
+    set_youtube_link(c, song_id, "https://www.youtube.com/watch?v=handpicked1", links_path)
+    c.close()
+
+    ensure_db(db_path, links_path=links_path, finder=lambda band_name, title: "https://www.youtube.com/watch?v=found000001")
+
+    c = connect(db_path)
+    links = dict(c.execute("SELECT song_id, youtube_link FROM songs").fetchall())
+    c.close()
+    assert links.pop(song_id) == "https://www.youtube.com/watch?v=handpicked1"
+    assert set(links.values()) == {"https://www.youtube.com/watch?v=found000001"}
 
 
 def test_shipped_links_cache_covers_most_songs(tmp_path):

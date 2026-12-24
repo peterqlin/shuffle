@@ -1,5 +1,6 @@
 import json
 import re
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -19,6 +20,11 @@ AUDIO_VARIANT_WORDS = re.compile(
     r"live|karaoke|demo|sketch|remastered|edit|cam|teaser|trailer|highlight|medley|film|practice|"
     r"english|japanese|chinese)\b"
 )
+FAN_VIDEO_WORDS = re.compile(
+    r"\b(cover|covered|reaction|reacts|fancam|unboxing|tutorial|ranking|mirrored|concert|"
+    r"8d|3d|bass|boosted|nightcore|asmr|parody|lesson|reverb)\b"
+)
+KOREAN_FAN_VIDEO_WORDS = ("커버", "직캠", "팬메이드", "교차편집")
 VISUAL_VARIANT_WORDS = re.compile(r"\b(ver|version|performance|choreography|visualizer)\b")
 MENTION = re.compile(r"@\S+")
 TRACK_NUMBER = re.compile(r"^\s*\d{1,2}\.\s+")
@@ -188,16 +194,69 @@ def _search(query: str) -> list[dict]:
     return result.get("entries") or []
 
 
+def _right_length(entry: dict) -> bool:
+    duration = entry.get("duration")
+    return duration is None or MIN_SECONDS <= duration <= MAX_SECONDS
+
+
+def _close_match(entry: dict, band_name: str, title: str) -> bool:
+    return _not_fan_video(entry, band_name, title) and title_matches(entry.get("title") or "", band_name, title)
+
+
+def _names_song(entry: dict, band_name: str, title: str) -> bool:
+    """The video title contains the song's name and isn't an alternate version or a fan video."""
+    video_title = _plain_title(entry)
+    if _variant_words(AUDIO_VARIANT_WORDS, video_title, title) or not _not_fan_video(entry, band_name, title):
+        return False
+    wanted = _normalize(_core_title(title))
+    return bool(wanted) and wanted in _normalize(video_title)
+
+
+def _plain_title(entry: dict) -> str:
+    """The video title in lower case, with stylized Unicode letters folded to plain ones."""
+    return unicodedata.normalize("NFKC", entry.get("title") or "").lower()
+
+
+def _not_fan_video(entry: dict, band_name: str, title: str) -> bool:
+    video_title = _plain_title(entry)
+    if any(word in video_title for word in KOREAN_FAN_VIDEO_WORDS):
+        return False
+    return _right_length(entry) and not _variant_words(FAN_VIDEO_WORDS, video_title, title)
+
+
+FALLBACKS = (_close_match, _names_song, _not_fan_video, lambda entry, band_name, title: True)
+
+
 def find_video_url(band_name: str, title: str) -> str | None:
-    """Search YouTube for an official, embeddable upload of a song and return its watch URL."""
+    """Search YouTube for an embeddable video of a song and return its watch URL.
+
+    An official upload is preferred. When none passes, the best other result is used,
+    trying in turn a close title match from any channel, a video whose title names the
+    song, any video of song length that isn't a fan video, and finally the top result.
+    None means the searches returned nothing embeddable at all.
+    """
     name = search_name(band_name)
+    results: dict[str, dict] = {}
     for query in (f"{name} {title}", f"{name} {title} official audio", f"{name} - Topic {title}"):
         ranked = []
         for position, entry in enumerate(_search(query)):
+            if not entry.get("id"):
+                continue
+            results.setdefault(entry["id"], entry)
             points = score(entry, band_name, title)
-            if points is not None and entry.get("id"):
+            if points is not None:
                 ranked.append((-points, position, entry["id"]))
         for _, _, video_id in sorted(ranked):
             if is_embeddable(video_id):
+                return watch_url(video_id)
+
+    checked: dict[str, bool] = {}
+    for accept in FALLBACKS:
+        for video_id, entry in results.items():
+            if not accept(entry, band_name, title):
+                continue
+            if video_id not in checked:
+                checked[video_id] = is_embeddable(video_id)
+            if checked[video_id]:
                 return watch_url(video_id)
     return None

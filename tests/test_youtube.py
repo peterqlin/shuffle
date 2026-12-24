@@ -1,6 +1,7 @@
 import pytest
 
-from shuffle.youtube import score, search_name, title_matches, youtube_search_url
+from shuffle import youtube
+from shuffle.youtube import find_video_url, score, search_name, title_matches, youtube_search_url
 
 
 @pytest.mark.parametrize(
@@ -98,3 +99,67 @@ def test_search_url_uses_plain_band_name():
     assert youtube_search_url("i-dle ((G)I-DLE)", "Love Tease") == (
         "https://www.youtube.com/results?search_query=i-dle+Love+Tease"
     )
+
+
+def result(video_id, title, channel="Some Fan", verified=None, duration=180):
+    return {"id": video_id, **entry(title, channel, verified, duration)}
+
+
+@pytest.fixture
+def fake_search(monkeypatch):
+    """Serve the same results for every query and treat every video as embeddable unless listed."""
+    state = {"results": [], "blocked": set()}
+    monkeypatch.setattr(youtube, "_search", lambda query: state["results"])
+    monkeypatch.setattr(youtube, "is_embeddable", lambda video_id: video_id not in state["blocked"])
+    return state
+
+
+def test_find_prefers_official_upload(fake_search):
+    fake_search["results"] = [
+        result("fanaudio001", "IVE - Wild Bird (Audio)"),
+        result("official001", "Wild Bird", "IVE - Topic"),
+    ]
+    assert find_video_url("IVE", "Wild Bird") == "https://www.youtube.com/watch?v=official001"
+
+
+def test_find_falls_back_to_close_match_from_any_channel(fake_search):
+    fake_search["results"] = [
+        result("cover000001", "IVE Wild Bird cover"),
+        result("fanaudio001", "IVE - Wild Bird (Audio)"),
+    ]
+    assert find_video_url("IVE", "Wild Bird") == "https://www.youtube.com/watch?v=fanaudio001"
+
+
+def test_find_falls_back_to_title_naming_the_song(fake_search):
+    fake_search["results"] = [
+        result("cover000001", "Wild Bird - IVE (cover by me)"),
+        result("speedup0001", "IVE Wild Bird sped up"),
+        result("slowed00001", "ive - wild bird ( 𝘀𝗹𝗼𝘄𝗲𝗱 + 𝗿𝗲𝘃𝗲𝗿𝗯 )"),
+        result("pianocover1", "아이브(IVE) - Wild Bird 피아노커버"),
+        result("lyrics00001", "IVE (아이브) 'Wild Bird' Color Coded Lyrics"),
+    ]
+    assert find_video_url("IVE", "Wild Bird") == "https://www.youtube.com/watch?v=lyrics00001"
+
+
+def test_find_falls_back_to_any_song_length_video_then_top_result(fake_search):
+    fake_search["results"] = [
+        result("longmix0001", "IVE playlist", duration=3600),
+        result("cover000001", "dance cover compilation"),
+        result("unrelated01", "IVE stage compilation"),
+    ]
+    assert find_video_url("IVE", "Wild Bird") == "https://www.youtube.com/watch?v=unrelated01"
+    fake_search["blocked"] = {"unrelated01"}
+    assert find_video_url("IVE", "Wild Bird") == "https://www.youtube.com/watch?v=longmix0001"
+
+
+def test_find_skips_videos_that_cannot_be_embedded(fake_search):
+    fake_search["results"] = [
+        result("official001", "Wild Bird", "IVE - Topic"),
+        result("fanaudio001", "IVE - Wild Bird (Audio)"),
+    ]
+    fake_search["blocked"] = {"official001"}
+    assert find_video_url("IVE", "Wild Bird") == "https://www.youtube.com/watch?v=fanaudio001"
+
+
+def test_find_returns_none_when_search_finds_nothing(fake_search):
+    assert find_video_url("IVE", "Wild Bird") is None

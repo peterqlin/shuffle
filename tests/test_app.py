@@ -21,6 +21,7 @@ def isolated_data(tmp_path, monkeypatch):
     shutil.copy(DEFAULT_LINKS_PATH, links_path)
     monkeypatch.setenv("SHUFFLE_DB_PATH", str(db_path))
     monkeypatch.setenv("SHUFFLE_LINKS_PATH", str(links_path))
+    monkeypatch.setattr(youtube, "find_video_url", lambda band_name, title: None)
     return db_path, links_path
 
 

@@ -182,13 +182,14 @@ def ensure_db(
     links_path: Path | str = DEFAULT_LINKS_PATH,
     finder: Finder | None = None,
 ) -> None:
-    """Build the database on first run, or rebuild it if its schema is out of date, filling in YouTube links."""
+    """Build the database on first run, or rebuild it if its schema is out of date, then look up
+    a video for any song that still has none. Links already saved are never replaced."""
     conn = connect(db_path)
     try:
-        if conn.execute("PRAGMA user_version").fetchone()[0] == SCHEMA_VERSION:
-            return
-        seed(conn, seed_path, links_path)
-        populate_youtube_links(conn, finder, links_path)
+        if conn.execute("PRAGMA user_version").fetchone()[0] != SCHEMA_VERSION:
+            seed(conn, seed_path, links_path)
+        if conn.execute("SELECT 1 FROM songs WHERE youtube_link IS NULL LIMIT 1").fetchone():
+            populate_youtube_links(conn, finder, links_path)
     finally:
         conn.close()
 

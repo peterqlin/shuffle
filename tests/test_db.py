@@ -132,7 +132,7 @@ def test_shipped_links_cache_covers_most_songs(tmp_path):
 def test_seed_matches_seed_file(conn):
     data = json.loads(DEFAULT_SEED_PATH.read_text(encoding="utf-8"))
     expected_songs = sum(len(a["tracks"]) for b in data["bands"] for a in b["albums"])
-    assert len(list_bands(conn)) == len(data["bands"]) == 10
+    assert len(list_bands(conn)) == len(data["bands"])
     assert conn.execute("SELECT COUNT(*) FROM songs").fetchone()[0] == expected_songs
 
 
@@ -160,9 +160,10 @@ def test_seed_albums_have_unique_titles_and_tracks():
 
 def test_seed_is_idempotent(conn):
     before = conn.execute("SELECT COUNT(*) FROM songs").fetchone()[0]
+    bands_before = len(list_bands(conn))
     seed(conn)
     assert conn.execute("SELECT COUNT(*) FROM songs").fetchone()[0] == before
-    assert len(list_bands(conn)) == 10
+    assert len(list_bands(conn)) == bands_before
 
 
 def test_songs_have_no_band_column(conn):

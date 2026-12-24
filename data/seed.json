@@ -213,6 +213,120 @@
         {"title": "I Am", "type": "EP", "released": "2018-05-02",
          "tracks": ["Latata", "$$$ (달라)", "Maze", "Don't Text Me", "What's in Your House? (알고 싶어)", "Hear Me (들어줘요)"]}
       ]
+    },
+    {
+      "name": "IVE",
+      "members": "Gaeul, Yujin, Rei, Wonyoung, Liz, Leeseo",
+      "albums": [
+        {"title": "Looks Can Kill", "type": "EP", "released": "2026-10-26",
+         "tracks": ["Looks Can Kill", "Mirror Mirror", "Snakeskin", "Crumbs", "Girls Girls Girls", "Glow Motion"]},
+        {"title": "Revive+", "type": "studio", "released": "2026-02-23",
+         "tracks": ["Blackhole", "Bang Bang", "Hush (숨바꼭질)", "Stuck in Your Head (악성코드)", "Fireworks", "Hot Coffee", "8", "Odd", "Super Icy", "Unreal", "In Your Heart", "Force"]},
+        {"title": "Ive Secret", "type": "EP", "released": "2025-08-25",
+         "tracks": ["XOXZ", "Wild Bird", "Dear, My Feelings", "Gotcha (Baddest Eros)", "♥ Beats (삐빅)", "Midnight Kiss"]},
+        {"title": "Ive Empathy", "type": "EP", "released": "2025-02-03",
+         "tracks": ["Rebel Heart", "Flu", "You Wanna Cry", "Thank U", "Attitude", "TKO"]},
+        {"title": "Ive Switch", "type": "EP", "released": "2024-04-29",
+         "tracks": ["Heya (해야)", "Accendio", "Blue Heart", "Ice Queen", "Wow", "Reset"]},
+        {"title": "I've Mine", "type": "EP", "released": "2023-10-13",
+         "tracks": ["Off the Record", "Baddie", "Either Way", "Holy Moly", "OTT", "Payback"]},
+        {"title": "I've Ive", "type": "studio", "released": "2023-04-10",
+         "tracks": ["Blue Blood", "I Am", "Kitsch", "Lips", "Heroine", "Mine", "Hypnosis (섬찟)", "Not Your Girl", "Next Page (궁금해)", "Cherish", "Shine with Me"]}
+      ]
+    },
+    {
+      "name": "NMIXX",
+      "members": "Lily, Haewon, Sullyoon, Bae, Jiwoo, Kyujin",
+      "albums": [
+        {"title": "Strange Muse", "type": "EP", "released": "2026-10-19",
+         "tracks": ["Birthday Wish (긴 소원)", "Kerosene", "Rude Talk", "Sing to the Moon (너는 달)", "Hot 'n Unbothered", "Whip (휙)"]},
+        {"title": "Heavy Serenade", "type": "EP", "released": "2026-05-11",
+         "tracks": ["Crescendo", "Heavy Serenade", "Ideserveit", "Different Girl", "Superior", "Loud"]},
+        {"title": "Blue Valentine", "type": "studio", "released": "2025-10-13",
+         "tracks": ["Blue Valentine", "Spinnin' on It", "Phoenix", "Reality Hurts", "Rico", "Game Face", "Podium", "Crush on You", "Adore U", "Shape of Love", "O.O Part 1 (Baila)", "O.O Part 2 (Superhero)"]},
+        {"title": "Fe3O4: Forward", "type": "EP", "released": "2025-03-17",
+         "tracks": ["High Horse", "Know About Me", "Slingshot (<★)", "Golden Recipe", "Papillon", "Ocean"]},
+        {"title": "Fe3O4: Stick Out", "type": "EP", "released": "2024-08-19",
+         "tracks": ["See That? (별별별)", "Sickuhh", "Red Light Sign, But We Go", "Beat Beat", "Moving On", "Love Is Lonely"]},
+        {"title": "Fe3O4: Break", "type": "EP", "released": "2024-01-15",
+         "tracks": ["Dash", "Soñar (Breaker)", "Run for Roses", "Boom", "Passionfruit", "XOXO", "Break the Wall"]},
+        {"title": "Expérgo", "type": "EP", "released": "2023-03-20",
+         "tracks": ["Young, Dumb, Stupid", "Love Me Like This", "Paxxword", "Just Did It", "My Gosh", "Home"]}
+      ]
+    },
+    {
+      "name": "KISS OF LIFE",
+      "members": "Julie, Natty, Belle, Haneul",
+      "albums": [
+        {"title": "224", "type": "EP", "released": "2025-06-09",
+         "tracks": ["Lips Hips Kiss", "Tell Me", "k bye", "Painting", "Slide", "Heart of Gold", "Think Twice"]},
+        {"title": "Lose Yourself", "type": "EP", "released": "2024-10-15",
+         "tracks": ["Get Loud", "R.E.M", "Chemistry", "Igloo", "Too Many Alex", "Back to Me", "No One but Us"]},
+        {"title": "Born to Be XX", "type": "EP", "released": "2023-11-08",
+         "tracks": ["Bad News", "Nobody Knows", "My 808", "TTG", "Gentleman", "Says It"]},
+        {"title": "Kiss of Life", "type": "EP", "released": "2023-07-05",
+         "tracks": ["Shhh (쉿)", "Bye My Neverland (안녕네버랜드)", "Sugarcoat", "Countdown", "Kitty Cat", "Play Love Games"]}
+      ]
+    },
+    {
+      "name": "tripleS",
+      "members": "Kim Yoo-yeon, Mayu, Xinyu, Kim Na-kyoung, Park So-hyun, Seo Da-hyun, Nien, Yoon Seo-yeon, Ji-yeon, Kotone, Kim Chae-yeon, Gong Yu-bin, Lee Ji-woo, Kaede, Park Shi-on, Lynn, Sullin, Jeong Hye-rin, Kim Chae-won, Jeong Ha-yeon, Kim Soo-min, Kwak Yeon-ji, Joobin, Seo-ah",
+      "albums": [
+        {"title": "Love & Pop Pt. 1", "unit": "full group", "type": "EP", "released": "2026-06-01",
+         "tracks": ["Sad Girls Schemin'", "Peer", "Baby Flower", "Type of Girl", "Sleek", "I Like That", "Me Myself Mode"]},
+        {"title": "Beyond Beauty", "unit": "msnz", "type": "EP", "released": "2025-11-24",
+         "tracks": ["Magic Shine New Zone", "Fly Up", "Cameo Love", "Bubble Gum Girl", "Q&A", "Christmas Alone"]},
+        {"title": "Assemble25", "unit": "full group", "type": "studio", "released": "2025-05-12",
+         "tracks": ["@% (Alpha Percent)", "Are You Alive (깨어)", "Detective Soseol (추리소설)", "Firework Diary (어제 우리 불꽃놀이)", "Love Child", "Persona", "Too Hot", "Diablo", "Friend Zone", "Love2Love"]},
+        {"title": "Performante", "unit": "Visionary Vision", "type": "studio", "released": "2024-10-23",
+         "tracks": ["Visual Virtue", "Hit the Floor", "Choom", "Éclair", "연애소설 (Love Soseol)", "Atmosphere (VV Ver.)", "12 Rings", "Vision", "Bionic Power", "Vision@ry Vision"]},
+        {"title": "Assemble24", "unit": "full group", "type": "studio", "released": "2024-05-08",
+         "tracks": ["S", "Girls Never Die", "가시권 (Heart Raider)", "Midnight Flower", "White Soul Sneakers", "치유 (Chiyu)", "24", "이면의 이면 (Beyond the Beyond)", "Non Scale", "Dimension"]},
+        {"title": "Mujuk", "unit": "EVOLution", "type": "EP", "released": "2023-10-11",
+         "tracks": ["Mujuk", "Invincible", "Rhodanthe", "Heavy Metal Wings", "37.5 Celsius (미열 37.5)", "Moto Princess", "Oui", "Enhanced Flower"]},
+        {"title": "Muhan", "unit": "LOVElution", "type": "EP", "released": "2023-08-17",
+         "tracks": ["Muhan", "Girls' Capitalism", "Complexity (복합성)", "Black Soul Dress", "Seoul Sonyo Sound", "Cry Baby", "Speed Love", "Number 8"]},
+        {"title": "Aesthetic", "unit": "+(KR)ystal Eyes", "type": "EP", "released": "2023-05-04",
+         "tracks": ["Cherry 100%", "Cherry Talk", "Touch", "Hide & Seek (숨겨 봐봐)", "Deja-Vu", "Dimension (KRE Version)"]},
+        {"title": "Assemble", "unit": "full group", "type": "EP", "released": "2023-02-13",
+         "tracks": ["Beam", "Before the Rise", "Rising", "Colorful", "The Baddest", "New Look", "Chowall"]},
+        {"title": "Access", "unit": "Acid Angel from Asia", "type": "EP", "released": "2022-10-28",
+         "tracks": ["Access", "Generation", "Rolex", "Charla (찰나)", "Dimension (AAA Version)", "+(82)"]}
+      ]
+    },
+    {
+      "name": "MAMAMOO",
+      "members": "Solar, Moonbyul, Wheein, Hwasa",
+      "albums": [
+        {"title": "Mic On", "type": "EP", "released": "2022-10-11",
+         "tracks": ["1, 2, 3 Eoi! (하나둘셋 어이!)", "Illella (일낼라)", "L.I.E.C"]},
+        {"title": "WAW", "type": "EP", "released": "2021-06-02",
+         "tracks": ["Where Are We Now", "Another Day (내일의 너, 오늘이 나)", "A Memory for Life (애써)", "Destiny Part.2 (우린 결국 다시 만날 운명이었지 Part.2)"]},
+        {"title": "Travel", "type": "EP", "released": "2020-11-03",
+         "tracks": ["Travel", "Dingga (딩가딩가)", "Aya", "Chuck (척)", "Diamond", "Good Night (잘자)"]},
+        {"title": "Reality in Black", "type": "studio", "released": "2019-11-14",
+         "tracks": ["Destiny (우린 결국 다시 만날 운명이었지)", "Universe", "Ten Nights (열 밤)", "Hip", "4x4ever", "Better", "Hello Mama", "ZzZz (심심해)", "Reality", "High Tension (춤을 춰)", "I'm Your Fan"]},
+        {"title": "White Wind", "type": "EP", "released": "2019-03-14",
+         "tracks": ["Where R You", "Gogobebe (고고베베)", "Waggy (쟤가 걔야)", "25", "Bad Bye", "My Star", "4season (Outro)"]},
+        {"title": "Blue;s", "type": "EP", "released": "2018-11-29",
+         "tracks": ["From Autumn to Winter (가을에서 겨울로) (intro)", "No More Drama", "Wind Flower", "Hello", "Better Than I Thought (생각보단 괜찮아)", "Morning"]},
+        {"title": "Red Moon", "type": "EP", "released": "2018-07-16",
+         "tracks": ["Midnight Summer Dream (여름밤의 꿈)", "Egotistic (너나해)", "Rainy Season (장마)", "Sky! Sky! (하늘하늘) (청순)", "Sleep in the Car (잠이라도 자지)", "Selfish"]},
+        {"title": "Yellow Flower", "type": "EP", "released": "2018-03-07",
+         "tracks": ["From Winter to Spring (겨울에서 봄으로) (intro)", "Star Wind Flower Sun (별 바람 꽃 태양)", "Starry Night (별이 빛나는 밤)", "Be Calm (덤덤해지네)", "Rude Boy", "Spring Fever (봄타)", "Paint Me (칠해줘)"]},
+        {"title": "Purple", "type": "EP", "released": "2017-06-22",
+         "tracks": ["Yes I Am (나로 말할 것 같으면)", "Finally", "Love & Hate (구차해)", "Aze Gag (아재개그)", "Da Ra Da (다라다)"]},
+        {"title": "Memory", "type": "EP", "released": "2016-11-07",
+         "tracks": ["Memory (그리고 그리고 그려봐)", "Décalcomanie (데칼코마니)", "New York", "Moderato", "Angel", "Dab Dab", "I Love Too (놓지 않을게)", "Woo Hoo (기대해도 좋은 날)"]},
+        {"title": "Melting", "type": "studio", "released": "2016-02-26",
+         "tracks": ["Taller Than You (1cm의 자존심)", "Words Don't Come Easy (우리끼리)", "You're the Best (넌 is 뭔들)", "Friday Night (금요일밤)", "My Hometown (고향이)", "Emotion", "I Miss You", "Funky Boy", "Recipe (나만의 Recipe)", "Cat Fight (고양이)", "Just", "Girl Crush"]},
+        {"title": "Pink Funky", "type": "EP", "released": "2015-06-19",
+         "tracks": ["Freakin Shoes", "Um Oh Ah Yeh (음오아예)", "A Little Bit (따끔)", "No No No (갑과 을)", "Self Camera", "Ahh Oop! (아훕!)"]},
+        {"title": "Piano Man", "type": "EP", "released": "2014-11-21",
+         "tracks": ["Piano Man", "Gentleman"]},
+        {"title": "Hello", "type": "EP", "released": "2014-06-18",
+         "tracks": ["Hello", "Mr. Ambiguous (Mr. 애매모호)", "Heeheehaheho (히히하헤호)", "Baton Touch", "I Do Me (내맘이야)", "Don't Be Happy (행복하지마)"]}
+      ]
     }
   ]
 }

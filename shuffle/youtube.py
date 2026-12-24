@@ -16,11 +16,12 @@ TAG_WORDS = re.compile(r"\b(official|music|video|audio|clip|m/v|mv)\b")
 PARENTHETICAL = re.compile(r"\([^()]*\)")
 AUDIO_VARIANT_WORDS = re.compile(
     r"\b(sped|spedup|speed|slowed|remix|mix|extended|short|inst|instrumental|acoustic|"
-    r"live|karaoke|demo|remastered|edit|cam|teaser|trailer|highlight|medley|film|practice|"
+    r"live|karaoke|demo|sketch|remastered|edit|cam|teaser|trailer|highlight|medley|film|practice|"
     r"english|japanese|chinese)\b"
 )
 VISUAL_VARIANT_WORDS = re.compile(r"\b(ver|version|performance|choreography|visualizer)\b")
 MENTION = re.compile(r"@\S+")
+TRACK_NUMBER = re.compile(r"^\s*\d{1,2}\.\s+")
 VERSION_TAG = re.compile(r"\(([^()]*?)\s*\b(?:ver|version)\b\.?\s*\d*\)", re.IGNORECASE)
 RECORDING_QUALIFIER = re.compile(r"^(\d+|final|korean|original|new|band|orchestra)$")
 
@@ -94,11 +95,15 @@ def title_matches(video_title: str, band_name: str, song_title: str) -> bool:
     Parenthetical parts (member credits, features, Korean or English alternates) may be
     dropped, or one of them may itself be the title, as in "'뛰어(JUMP)' M/V". Recording
     tags such as '(2023 Ver.)' must be the same on both, so a re-recording never stands
-    in for the original or the other way round.
+    in for the original or the other way round, and any version tag in the song's own title
+    (such as tripleS's '(KRE Version)') has to appear on the video too. A leading track
+    number, as in '02. IVE - Baddie', is ignored.
     """
     if recording_tags(video_title) != recording_tags(song_title):
         return False
-    text = MENTION.sub(" ", video_title.lower())
+    if not version_tags(song_title) <= version_tags(video_title):
+        return False
+    text = MENTION.sub(" ", TRACK_NUMBER.sub("", video_title.lower()))
     for alias in _band_aliases(band_name):
         text = text.replace(alias, " ")
     if _variant_words(AUDIO_VARIANT_WORDS, text, song_title):
@@ -139,7 +144,12 @@ def version_tags(title: str) -> set[str]:
 
 
 def score(entry: dict, band_name: str, title: str) -> int | None:
-    """Rank a search result for a song; None means it isn't an official upload of the song."""
+    """Rank a search result for a song; None means it isn't an official upload of the song.
+
+    A track upload (a Topic upload, or one whose title doesn't name the group, as YouTube
+    shows Topic uploads merged into the group's own channel) is the recording itself, so
+    any version tag on it has to match the song's.
+    """
     duration = entry.get("duration")
     if duration is not None and not MIN_SECONDS <= duration <= MAX_SECONDS:
         return None
@@ -148,7 +158,9 @@ def score(entry: dict, band_name: str, title: str) -> int | None:
     channel_rank = trusted_channel(entry, band_name)
     if channel_rank is None:
         return None
-    if channel_rank == 1 and version_tags(entry.get("title") or "") != version_tags(title):
+    video_title = entry.get("title") or ""
+    track_upload = channel_rank == 1 or not any(alias in video_title.lower() for alias in _band_aliases(band_name))
+    if track_upload and version_tags(video_title) != version_tags(title):
         return None
     visual_variant = bool(_variant_words(VISUAL_VARIANT_WORDS, (entry.get("title") or "").lower(), title))
     return channel_rank * 2 - visual_variant

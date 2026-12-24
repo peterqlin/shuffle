@@ -21,6 +21,10 @@ from shuffle.youtube import score, search_name, title_matches, youtube_search_ur
         ("BREAKTHROUGH (Korean Ver.)", "TWICE", "Breakthrough (Korean version)"),
         ("FEARLESS (2023 Ver.)", "LE SSERAFIM", "Fearless (2023 version)"),
         ("DYNAMITE (Final Ver.)", "ITZY", "Dynamite (Final version)"),
+        ("Dimension (KRE Ver.)", "tripleS", "Dimension (KRE Version)"),
+        ("02. IVE - Baddie", "IVE", "Baddie"),
+        ("03. Kitsch", "IVE", "Kitsch"),
+        ("37.5 Celsius (미열 37.5)", "tripleS", "37.5 Celsius (미열 37.5)"),
         ("NewJeans (뉴진스) 'Hype Boy' Official MV (Performance ver.1)", "NewJeans", "Hype Boy"),
     ],
 )
@@ -43,6 +47,9 @@ def test_title_matches_official_uploads(video_title, band, song):
         ("Blue Flame (2023 Ver.)", "LE SSERAFIM", "Blue Flame"),
         ("ITZY - Dynamite (Audio Clip)", "ITZY", "Dynamite (Final version)"),
         ("BABYMONSTER - 'BATTER UP' M/V", "BABYMONSTER", "Batter Up (7 version)"),
+        ("Dimension", "tripleS", "Dimension (KRE Version)"),
+        ("Dimension (AAA Version)", "tripleS", "Dimension (KRE Version)"),
+        ("02. IVE - Baddie", "IVE", "Kitsch"),
     ],
 )
 def test_title_rejects_other_songs_and_versions(video_title, band, song):
@@ -70,6 +77,8 @@ def test_label_channel_upload_must_name_the_group():
 def test_topic_upload_with_version_tag_is_a_different_recording():
     assert score(entry("CELEBRATION (Supergirl ver.)", "LE SSERAFIM - Topic", verified=None), "LE SSERAFIM", "Celebration") is None
     assert score(entry("BDZ (Korean Ver.)", "TWICE - Topic", verified=None), "TWICE", "BDZ (Korean ver.)") is not None
+    assert score(entry("CELEBRATION (Supergirl ver.)", "LE SSERAFIM"), "LE SSERAFIM", "Celebration") is None
+    assert score(entry("NewJeans (뉴진스) 'Hype Boy' Official MV (MINJI ver.)", "NewJeans"), "NewJeans", "Hype Boy") is not None
 
 
 def test_score_prefers_plain_official_upload_over_variants():

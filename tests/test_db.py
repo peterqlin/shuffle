@@ -5,9 +5,11 @@ import pytest
 
 from shuffle.db import (
     DEFAULT_SEED_PATH,
+    SCHEMA_VERSION,
     connect,
     ensure_db,
     get_band,
+    list_albums,
     list_bands,
     load_catalog,
     load_links,
@@ -107,14 +109,77 @@ def test_seed_is_idempotent(conn):
     assert len(list_bands(conn)) == 10
 
 
-def test_foreign_key_enforced(conn):
-    with pytest.raises(sqlite3.IntegrityError):
-        conn.execute("INSERT INTO songs (band_id, title, album) VALUES (9999, 'x', 'y')")
+def test_songs_have_no_band_column(conn):
+    columns = [row[1] for row in conn.execute("PRAGMA table_info(songs)")]
+    assert columns == ["song_id", "title", "album_id", "youtube_link"]
 
 
-def test_title_and_album_not_null(conn):
+def test_album_foreign_key_enforced(conn):
     with pytest.raises(sqlite3.IntegrityError):
-        conn.execute("INSERT INTO songs (band_id, title, album) VALUES (1, NULL, 'y')")
+        conn.execute("INSERT INTO songs (title, album_id) VALUES ('x', 9999)")
+
+
+@pytest.mark.parametrize(
+    "values",
+    ["(NULL, 1)", "('x', NULL)"],
+    ids=["title", "album_id"],
+)
+def test_title_and_album_id_not_null(conn, values):
+    with pytest.raises(sqlite3.IntegrityError):
+        conn.execute(f"INSERT INTO songs (title, album_id) VALUES {values}")
+
+
+def test_albums_hold_band_name_and_release_year(conn):
+    data = json.loads(DEFAULT_SEED_PATH.read_text(encoding="utf-8"))
+    expected = [(b["name"], a["title"], int(a["released"][:4])) for b in data["bands"] for a in b["albums"]]
+    bands = {band.band_id: band.name for band in list_bands(conn)}
+    albums = list_albums(conn)
+    assert [(bands[a.band_id], a.name, a.release_year) for a in albums.values()] == expected
+    assert len(albums) == 20
+
+
+def test_album_band_foreign_key_enforced(conn):
+    with pytest.raises(sqlite3.IntegrityError):
+        conn.execute("INSERT INTO albums (band_id, name) VALUES (9999, 'x')")
+    with pytest.raises(sqlite3.IntegrityError):
+        conn.execute("INSERT INTO albums (band_id, name) VALUES (NULL, 'x')")
+
+
+def test_catalog_takes_band_from_album(conn):
+    albums = list_albums(conn)
+    for band_id, band_albums in load_catalog(conn).items():
+        for album_id, songs in band_albums.items():
+            assert albums[album_id].band_id == band_id
+            assert all(song.band_id == band_id and song.album_id == album_id for song in songs)
+
+
+def test_songs_point_at_their_album(conn):
+    rows = conn.execute(
+        """SELECT b.name, a.name, a.release_year, s.title
+           FROM songs s JOIN albums a USING (album_id) JOIN bands b USING (band_id)
+           WHERE s.title = 'Pink Venom'"""
+    ).fetchall()
+    assert rows == [("BLACKPINK", "Born Pink", 2022, "Pink Venom")]
+
+
+def test_ensure_db_rebuilds_outdated_schema(tmp_path):
+    db_path, links_path = tmp_path / "old.db", tmp_path / "links.json"
+    old = sqlite3.connect(db_path)
+    old.executescript(
+        """CREATE TABLE bands (band_id INTEGER PRIMARY KEY, name TEXT, members TEXT);
+           CREATE TABLE songs (song_id INTEGER PRIMARY KEY, band_id INTEGER, title TEXT,
+                               album TEXT, youtube_link TEXT);
+           INSERT INTO bands (name) VALUES ('old');"""
+    )
+    old.close()
+
+    ensure_db(db_path, links_path=links_path, finder=fake_finder)
+    c = connect(db_path)
+    columns = [row[1] for row in c.execute("PRAGMA table_info(songs)")]
+    assert c.execute("PRAGMA user_version").fetchone()[0] == SCHEMA_VERSION
+    assert len(list_albums(c)) == 20
+    c.close()
+    assert "album_id" in columns and "album" not in columns and "band_id" not in columns
 
 
 def test_get_band(conn):

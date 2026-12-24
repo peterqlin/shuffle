@@ -15,7 +15,7 @@ def main() -> None:
     try:
         seed(conn)
         bands, albums, songs = conn.execute(
-            "SELECT COUNT(DISTINCT band_id), COUNT(DISTINCT band_id || '|' || album), COUNT(*) FROM songs"
+            "SELECT (SELECT COUNT(*) FROM bands), (SELECT COUNT(*) FROM albums), (SELECT COUNT(*) FROM songs)"
         ).fetchone()
         print(f"Seeded {DEFAULT_DB_PATH}: {bands} bands, {albums} albums, {songs} songs")
         print("Looking up YouTube videos for songs not in the links cache...")

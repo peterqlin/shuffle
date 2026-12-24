@@ -9,8 +9,11 @@ DEFAULT_DB_PATH = ROOT / "shuffle.db"
 DEFAULT_SEED_PATH = ROOT / "data" / "seed.json"
 DEFAULT_LINKS_PATH = ROOT / "data" / "youtube_links.json"
 
-SCHEMA = """
+SCHEMA_VERSION = 4
+
+SCHEMA = f"""
 DROP TABLE IF EXISTS songs;
+DROP TABLE IF EXISTS albums;
 DROP TABLE IF EXISTS bands;
 
 CREATE TABLE bands (
@@ -19,13 +22,21 @@ CREATE TABLE bands (
     members TEXT
 );
 
+CREATE TABLE albums (
+    album_id     INTEGER PRIMARY KEY,
+    band_id      INTEGER NOT NULL REFERENCES bands(band_id),
+    name         TEXT NOT NULL,
+    release_year INTEGER
+);
+
 CREATE TABLE songs (
     song_id      INTEGER PRIMARY KEY,
-    band_id      INTEGER NOT NULL REFERENCES bands(band_id),
     title        TEXT NOT NULL,
-    album        TEXT NOT NULL,
+    album_id     INTEGER NOT NULL REFERENCES albums(album_id),
     youtube_link TEXT
 );
+
+PRAGMA user_version = {SCHEMA_VERSION};
 """
 
 
@@ -37,15 +48,25 @@ class Band:
 
 
 @dataclass(frozen=True)
+class Album:
+    album_id: int
+    band_id: int
+    name: str
+    release_year: int | None
+
+
+@dataclass(frozen=True)
 class Song:
+    """A song row, with band_id taken from the song's album."""
+
     song_id: int
     band_id: int
     title: str
-    album: str
+    album_id: int
     youtube_link: str | None
 
 
-Catalog = dict[int, dict[str, list[Song]]]
+Catalog = dict[int, dict[int, list[Song]]]
 Links = dict[str, dict[str, dict[str, str]]]
 Finder = Callable[[str, str], str | None]
 
@@ -74,26 +95,27 @@ def seed(
     seed_path: Path | str = DEFAULT_SEED_PATH,
     links_path: Path | str = DEFAULT_LINKS_PATH,
 ) -> None:
-    """Drop and recreate both tables, then load them from the seed JSON and the links cache."""
+    """Drop and recreate all tables, then load them from the seed JSON and the links cache."""
     data = json.loads(Path(seed_path).read_text(encoding="utf-8"))
     links = load_links(links_path)
     with conn:
         conn.executescript(SCHEMA)
         for band in data["bands"]:
-            cur = conn.execute(
+            band_id = conn.execute(
                 "INSERT INTO bands (name, members) VALUES (?, ?)",
                 (band["name"], band["members"]),
-            )
-            band_id = cur.lastrowid
+            ).lastrowid
             band_links = links.get(band["name"], {})
-            conn.executemany(
-                "INSERT INTO songs (band_id, title, album, youtube_link) VALUES (?, ?, ?, ?)",
-                [
-                    (band_id, track, album["title"], band_links.get(album["title"], {}).get(track))
-                    for album in band["albums"]
-                    for track in album["tracks"]
-                ],
-            )
+            for album in band["albums"]:
+                album_id = conn.execute(
+                    "INSERT INTO albums (band_id, name, release_year) VALUES (?, ?, ?)",
+                    (band_id, album["title"], int(album["released"][:4])),
+                ).lastrowid
+                album_links = band_links.get(album["title"], {})
+                conn.executemany(
+                    "INSERT INTO songs (title, album_id, youtube_link) VALUES (?, ?, ?)",
+                    [(track, album_id, album_links.get(track)) for track in album["tracks"]],
+                )
 
 
 def populate_youtube_links(
@@ -110,8 +132,10 @@ def populate_youtube_links(
         from shuffle.youtube import find_video_url as finder
 
     rows = conn.execute(
-        """SELECT s.song_id, b.name, s.album, s.title
-           FROM songs s JOIN bands b USING (band_id)
+        """SELECT s.song_id, b.name, a.name, s.title
+           FROM songs s
+           JOIN albums a USING (album_id)
+           JOIN bands b ON b.band_id = a.band_id
            WHERE s.youtube_link IS NULL ORDER BY s.song_id"""
     ).fetchall()
     links = load_links(links_path)
@@ -136,11 +160,11 @@ def ensure_db(
     links_path: Path | str = DEFAULT_LINKS_PATH,
     finder: Finder | None = None,
 ) -> None:
-    """Build the database on first run, filling in YouTube links."""
-    if Path(db_path).exists():
-        return
+    """Build the database on first run, or rebuild it if its schema is out of date, filling in YouTube links."""
     conn = connect(db_path)
     try:
+        if conn.execute("PRAGMA user_version").fetchone()[0] == SCHEMA_VERSION:
+            return
         seed(conn, seed_path, links_path)
         populate_youtube_links(conn, finder, links_path)
     finally:
@@ -159,12 +183,21 @@ def get_band(conn: sqlite3.Connection, band_id: int) -> Band | None:
     return Band(*row) if row else None
 
 
+def list_albums(conn: sqlite3.Connection) -> dict[int, Album]:
+    rows = conn.execute(
+        "SELECT album_id, band_id, name, release_year FROM albums ORDER BY album_id"
+    ).fetchall()
+    return {row[0]: Album(*row) for row in rows}
+
+
 def load_catalog(conn: sqlite3.Connection) -> Catalog:
     catalog: Catalog = {}
     rows = conn.execute(
-        "SELECT song_id, band_id, title, album, youtube_link FROM songs ORDER BY song_id"
+        """SELECT s.song_id, a.band_id, s.title, s.album_id, s.youtube_link
+           FROM songs s JOIN albums a USING (album_id)
+           ORDER BY s.song_id"""
     ).fetchall()
     for row in rows:
         song = Song(*row)
-        catalog.setdefault(song.band_id, {}).setdefault(song.album, []).append(song)
+        catalog.setdefault(song.band_id, {}).setdefault(song.album_id, []).append(song)
     return catalog

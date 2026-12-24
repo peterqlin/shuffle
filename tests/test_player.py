@@ -9,14 +9,14 @@ from shuffle.player import AUTO_NEXT_WEIGHTS, Shuffler
 def make_catalog() -> dict:
     catalog = {}
     song_id = 0
-    for band_id, albums in {1: {"A": 4, "B": 3}, 2: {"C": 5, "D": 2}, 3: {"E": 1}}.items():
+    for band_id, albums in {1: {10: 4, 11: 3}, 2: {20: 5, 21: 2}, 3: {30: 1}}.items():
         catalog[band_id] = {}
-        for album, count in albums.items():
+        for album_id, count in albums.items():
             songs = []
             for n in range(count):
                 song_id += 1
-                songs.append(Song(song_id, band_id, f"{album}{n}", album, None))
-            catalog[band_id][album] = songs
+                songs.append(Song(song_id, band_id, f"{album_id}-{n}", album_id, None))
+            catalog[band_id][album_id] = songs
     return catalog
 
 
@@ -33,9 +33,9 @@ def test_start_plays_song_from_chosen_band(shuffler):
 
 def test_same_album_plays_every_song_before_repeating(shuffler):
     first = shuffler.start(1)
-    size = len(shuffler.catalog[1][first.album])
+    size = len(shuffler.catalog[1][first.album_id])
     played = [first] + [shuffler.same_album() for _ in range(size - 1)]
-    assert {s.album for s in played} == {first.album}
+    assert {s.album_id for s in played} == {first.album_id}
     assert len(set(played)) == size
 
 
@@ -60,12 +60,12 @@ def test_different_album_changes_album(shuffler):
         before = shuffler.current
         after = shuffler.different_album()
         assert after.band_id == before.band_id
-        assert after.album != before.album
+        assert after.album_id != before.album_id
 
 
 def test_different_album_with_one_album_stays(shuffler):
     shuffler.start(3)
-    assert shuffler.different_album().album == "E"
+    assert shuffler.different_album().album_id == 30
 
 
 def test_different_band_changes_band(shuffler):
@@ -80,7 +80,7 @@ def test_album_queue_resumes_after_leaving(shuffler):
     second = shuffler.same_album()
     shuffler.different_album()
     back = shuffler.different_album()
-    assert back.album == first.album
+    assert back.album_id == first.album_id
     assert back not in (first, second)
 
 
@@ -111,7 +111,7 @@ def test_auto_next_plays_a_real_next_song(shuffler):
         before = shuffler.current
         after = shuffler.auto_next()
         assert after is shuffler.current
-        only_song = len(shuffler.catalog[before.band_id][before.album]) == 1
+        only_song = len(shuffler.catalog[before.band_id][before.album_id]) == 1
         assert after != before or only_song
 
 

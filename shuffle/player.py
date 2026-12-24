@@ -14,14 +14,14 @@ class Shuffler:
             raise ValueError("catalog is empty")
         self.catalog = catalog
         self.rng = rng or random.Random()
-        self.queues: dict[tuple[int, str], deque[Song]] = {}
-        self.last_played: dict[tuple[int, str], Song] = {}
+        self.queues: dict[tuple[int, int], deque[Song]] = {}
+        self.last_played: dict[tuple[int, int], Song] = {}
         self.current: Song | None = None
         self.history: list[Song] = []
 
-    def _refill(self, key: tuple[int, str]) -> deque[Song]:
-        band_id, album = key
-        songs = list(self.catalog[band_id][album])
+    def _refill(self, key: tuple[int, int]) -> deque[Song]:
+        band_id, album_id = key
+        songs = list(self.catalog[band_id][album_id])
         self.rng.shuffle(songs)
         last = self.last_played.get(key)
         if len(songs) > 1 and songs[0] == last:
@@ -31,8 +31,8 @@ class Shuffler:
         self.queues[key] = queue
         return queue
 
-    def _next_from(self, band_id: int, album: str) -> Song:
-        key = (band_id, album)
+    def _next_from(self, band_id: int, album_id: int) -> Song:
+        key = (band_id, album_id)
         queue = self.queues.get(key)
         if not queue:
             queue = self._refill(key)
@@ -48,17 +48,17 @@ class Shuffler:
         return self.current
 
     def start(self, band_id: int) -> Song:
-        album = self.rng.choice(sorted(self.catalog[band_id]))
-        return self._next_from(band_id, album)
+        album_id = self.rng.choice(sorted(self.catalog[band_id]))
+        return self._next_from(band_id, album_id)
 
     def same_album(self) -> Song:
         current = self._require_current()
-        return self._next_from(current.band_id, current.album)
+        return self._next_from(current.band_id, current.album_id)
 
     def different_album(self) -> Song:
         current = self._require_current()
         albums = sorted(self.catalog[current.band_id])
-        others = [a for a in albums if a != current.album] or albums
+        others = [a for a in albums if a != current.album_id] or albums
         return self._next_from(current.band_id, self.rng.choice(others))
 
     def different_band(self) -> Song:

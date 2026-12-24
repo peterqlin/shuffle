@@ -57,13 +57,13 @@ def test_full_flow():
 
     at = click(at, "Another song from this album")
     nxt = now_playing(at)
-    assert (nxt.band_id, nxt.album) == (song.band_id, song.album)
+    assert (nxt.band_id, nxt.album_id) == (song.band_id, song.album_id)
     assert nxt != song
     assert_player_shows_current_song(at)
 
     at = click(at, "Different album")
     other = now_playing(at)
-    assert other.band_id == song.band_id and other.album != song.album
+    assert other.band_id == song.band_id and other.album_id != song.album_id
     assert_player_shows_current_song(at)
 
     at = click(at, "Different band")

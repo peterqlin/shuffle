@@ -1,6 +1,6 @@
 import streamlit as st
 
-from shuffle.db import Band, Catalog, connect, ensure_db, list_bands, load_catalog
+from shuffle.db import Album, Band, Catalog, connect, ensure_db, list_albums, list_bands, load_catalog
 from shuffle.player import Shuffler
 from shuffle.youtube import youtube_search_url
 from shuffle.youtube_player import youtube_player
@@ -9,17 +9,22 @@ st.set_page_config(page_title="Shuffle", layout="centered")
 
 
 @st.cache_data
-def load_data() -> tuple[dict[int, Band], Catalog]:
+def load_data() -> tuple[dict[int, Band], dict[int, Album], Catalog]:
     ensure_db()
     conn = connect()
     try:
         bands = {band.band_id: band for band in list_bands(conn)}
-        return bands, load_catalog(conn)
+        return bands, list_albums(conn), load_catalog(conn)
     finally:
         conn.close()
 
 
-bands, catalog = load_data()
+def album_label(album_id: int) -> str:
+    album = albums[album_id]
+    return f"{album.name} ({album.release_year})" if album.release_year else album.name
+
+
+bands, albums, catalog = load_data()
 
 if "shuffler" not in st.session_state:
     st.session_state.shuffler = Shuffler(catalog)
@@ -48,7 +53,7 @@ def now_playing_screen() -> None:
     with st.container(border=True):
         st.caption("NOW PLAYING")
         st.header(song.title)
-        st.markdown(f"**{band.name}** · *{song.album}*")
+        st.markdown(f"**{band.name}** · *{album_label(song.album_id)}*")
         if band.members:
             st.caption(f"Members: {band.members}")
         if song.youtube_link:
@@ -79,7 +84,7 @@ def now_playing_screen() -> None:
 
     with st.expander(f"History ({len(shuffler.history)})"):
         for i, played in enumerate(reversed(shuffler.history), start=1):
-            st.markdown(f"{i}. **{played.title}** — {bands[played.band_id].name}, *{played.album}*")
+            st.markdown(f"{i}. **{played.title}** — {bands[played.band_id].name}, *{album_label(played.album_id)}*")
 
 
 if shuffler.current is None:

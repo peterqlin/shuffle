@@ -27,7 +27,7 @@ uv run pytest
 
 ## Music catalog
 
-The catalog covers 15 K-pop girl groups, with every studio album and EP taken from Wikipedia. Only main-market releases are included, so there are no Japanese albums, single albums or compilations, and track lists are standard editions. tripleS includes its sub-unit releases.
+The catalog covers 15 K-pop girl groups, taken from Wikipedia: every Korean studio album, EP and single album, plus Japanese albums, EPs and singles. Each song appears once per group. A Japanese release lists only its Japanese originals, so Japanese versions of Korean songs, remixes and instrumentals are left out, and a song on both a single and a later album is listed under the single. Compilations are not included, and track lists are standard editions. tripleS includes its sub-unit releases.
 
 ## Videos
 

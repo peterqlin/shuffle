@@ -18,6 +18,7 @@ class Shuffler:
         self.last_played: dict[tuple[int, int], Song] = {}
         self.current: Song | None = None
         self.history: list[Song] = []
+        self.stay_on_album = False
 
     def _refill(self, key: tuple[int, int]) -> deque[Song]:
         band_id, album_id = key
@@ -83,8 +84,11 @@ class Shuffler:
             self.current = swap(self.current)
 
     def auto_next(self) -> Song:
-        """Pick one of the three options at random, weighted by AUTO_NEXT_WEIGHTS."""
+        """Pick one of the three options at random, weighted by AUTO_NEXT_WEIGHTS, or always the
+        same album while stay_on_album is set."""
         self._require_current()
+        if self.stay_on_album:
+            return self.same_album()
         option = self.rng.choices(list(AUTO_NEXT_WEIGHTS), weights=list(AUTO_NEXT_WEIGHTS.values()))[0]
         return getattr(self, option)()
 

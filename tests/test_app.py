@@ -121,6 +121,29 @@ def test_song_without_video_shows_search_link():
     assert not any(b.label == "Find another video" for b in at.get("link_button"))
 
 
+def test_stay_on_album_pill_keeps_playback_on_album():
+    at = AppTest.from_file("../app.py").run()
+    at = click(at, "Start")
+    song = now_playing(at)
+    leave_buttons = ("Different album", "Different band")
+    assert not any(b.disabled for b in at.button if b.label in leave_buttons)
+
+    at.pills[0].set_value("Stay on this album").run()
+    shuffler = at.session_state.shuffler
+    assert shuffler.stay_on_album
+    assert all(b.disabled for b in at.button if b.label in leave_buttons)
+    for _ in range(10):
+        shuffler.song_ended(shuffler.current.song_id)
+        at = at.run()
+        assert (now_playing(at).band_id, now_playing(at).album_id) == (song.band_id, song.album_id)
+    assert at.pills[0].value == "Stay on this album"
+
+    at.pills[0].set_value(None).run()
+    assert not at.session_state.shuffler.stay_on_album
+    assert not any(b.disabled for b in at.button if b.label in leave_buttons)
+    assert not at.exception
+
+
 def test_full_flow():
     at = AppTest.from_file("../app.py").run()
     assert not at.exception

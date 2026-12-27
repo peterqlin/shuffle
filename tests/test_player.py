@@ -116,6 +116,14 @@ def test_auto_next_plays_a_real_next_song(shuffler):
         assert after != before or only_song
 
 
+def test_auto_next_stays_on_album_when_set(shuffler):
+    first = shuffler.start(2)
+    shuffler.stay_on_album = True
+    for _ in range(50):
+        song = shuffler.song_ended(shuffler.current.song_id)
+        assert (song.band_id, song.album_id) == (first.band_id, first.album_id)
+
+
 def test_song_ended_advances_only_for_current_song(shuffler):
     first = shuffler.start(1)
     assert shuffler.song_ended(first.song_id + 1000) is None

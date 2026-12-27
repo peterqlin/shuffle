@@ -18,7 +18,7 @@ class Shuffler:
         self.last_played: dict[tuple[int, int], Song] = {}
         self.current: Song | None = None
         self.history: list[Song] = []
-        self.stay_on_album = False
+        self.locked_option: str | None = None
 
     def _refill(self, key: tuple[int, int]) -> deque[Song]:
         band_id, album_id = key
@@ -83,12 +83,18 @@ class Shuffler:
         if self.current is not None:
             self.current = swap(self.current)
 
+    def toggle_lock(self, option: str) -> None:
+        """Lock auto-play to one option, or unlock it if that option is already locked."""
+        if option not in AUTO_NEXT_WEIGHTS:
+            raise ValueError(f"unknown option {option!r}")
+        self.locked_option = None if self.locked_option == option else option
+
     def auto_next(self) -> Song:
-        """Pick one of the three options at random, weighted by AUTO_NEXT_WEIGHTS, or always the
-        same album while stay_on_album is set."""
+        """Play the locked option if there is one, otherwise pick one of the three options at random,
+        weighted by AUTO_NEXT_WEIGHTS."""
         self._require_current()
-        if self.stay_on_album:
-            return self.same_album()
+        if self.locked_option is not None:
+            return getattr(self, self.locked_option)()
         option = self.rng.choices(list(AUTO_NEXT_WEIGHTS), weights=list(AUTO_NEXT_WEIGHTS.values()))[0]
         return getattr(self, option)()
 

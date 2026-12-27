@@ -23,7 +23,11 @@ from shuffle.youtube_player import youtube_player
 
 DB_PATH = os.environ.get("SHUFFLE_DB_PATH", str(DEFAULT_DB_PATH))
 LINKS_PATH = os.environ.get("SHUFFLE_LINKS_PATH", str(DEFAULT_LINKS_PATH))
-STAY_ON_ALBUM = "Stay on this album"
+NEXT_OPTIONS = {
+    "same_album": "Another song from this album",
+    "different_album": "Different album",
+    "different_band": "Different band",
+}
 
 st.set_page_config(page_title="Shuffle", layout="centered")
 
@@ -127,34 +131,22 @@ def now_playing_screen() -> None:
             st.markdown(f"[Search for a video]({youtube.youtube_search_url(band.name, song.name)})")
         video_replacer(song, band)
 
-    st.pills(
-        "Stay on this album",
-        [STAY_ON_ALBUM],
-        default=STAY_ON_ALBUM if shuffler.stay_on_album else None,
-        key="stay_on_album",
-        on_change=lambda: setattr(shuffler, "stay_on_album", st.session_state.stay_on_album is not None),
-        label_visibility="collapsed",
-    )
-    leaving_help = "Turn off “Stay on this album” to leave this album." if shuffler.stay_on_album else None
-
     st.write("What next?")
-    col1, col2, col3 = st.columns(3)
-    with col1:
-        if st.button("Another song from this album", use_container_width=True):
-            shuffler.same_album()
-            st.rerun()
-    with col2:
-        if st.button(
-            "Different album", use_container_width=True, disabled=shuffler.stay_on_album, help=leaving_help
-        ):
-            shuffler.different_album()
-            st.rerun()
-    with col3:
-        if st.button(
-            "Different band", use_container_width=True, disabled=shuffler.stay_on_album, help=leaving_help
-        ):
-            shuffler.different_band()
-            st.rerun()
+    for column, (option, label) in zip(st.columns([3, 2, 2]), NEXT_OPTIONS.items()):
+        with column, st.container(horizontal=True, gap="small"):
+            if st.button(label, width="stretch"):
+                getattr(shuffler, option)()
+                st.rerun()
+            locked = shuffler.locked_option == option
+            if st.button(
+                ":material/lock:" if locked else ":material/lock_open:",
+                key=f"lock-{option}",
+                type="primary" if locked else "secondary",
+                help=f"Unlock “{label}”" if locked else f"Always play “{label}” next",
+                width="content",
+            ):
+                shuffler.toggle_lock(option)
+                st.rerun()
 
     if st.button("Change band", type="tertiary"):
         shuffler.current = None

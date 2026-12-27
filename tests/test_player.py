@@ -116,12 +116,27 @@ def test_auto_next_plays_a_real_next_song(shuffler):
         assert after != before or only_song
 
 
-def test_auto_next_stays_on_album_when_set(shuffler):
-    first = shuffler.start(2)
-    shuffler.stay_on_album = True
-    for _ in range(50):
-        song = shuffler.song_ended(shuffler.current.song_id)
-        assert (song.band_id, song.album_id) == (first.band_id, first.album_id)
+@pytest.mark.parametrize("option", list(AUTO_NEXT_WEIGHTS))
+def test_auto_next_always_plays_locked_option(shuffler, monkeypatch, option):
+    shuffler.start(1)
+    shuffler.toggle_lock(option)
+    counts = {name: 0 for name in AUTO_NEXT_WEIGHTS}
+    for name in counts:
+        monkeypatch.setattr(shuffler, name, lambda name=name: counts.__setitem__(name, counts[name] + 1))
+    for _ in range(200):
+        shuffler.auto_next()
+    assert counts == {name: 200 if name == option else 0 for name in AUTO_NEXT_WEIGHTS}
+
+
+def test_toggle_lock_switches_and_unlocks(shuffler):
+    shuffler.toggle_lock("same_album")
+    assert shuffler.locked_option == "same_album"
+    shuffler.toggle_lock("different_album")
+    assert shuffler.locked_option == "different_album"
+    shuffler.toggle_lock("different_album")
+    assert shuffler.locked_option is None
+    with pytest.raises(ValueError):
+        shuffler.toggle_lock("start")
 
 
 def test_song_ended_advances_only_for_current_song(shuffler):

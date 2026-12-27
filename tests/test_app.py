@@ -121,26 +121,52 @@ def test_song_without_video_shows_search_link():
     assert not any(b.label == "Find another video" for b in at.get("link_button"))
 
 
-def test_stay_on_album_pill_keeps_playback_on_album():
+def lock_button(at: AppTest, option: str):
+    return at.button(key=f"lock-{option}")
+
+
+def test_lock_buttons_lock_one_option_at_a_time():
     at = AppTest.from_file("../app.py").run()
     at = click(at, "Start")
-    song = now_playing(at)
-    leave_buttons = ("Different album", "Different band")
-    assert not any(b.disabled for b in at.button if b.label in leave_buttons)
-
-    at.pills[0].set_value("Stay on this album").run()
     shuffler = at.session_state.shuffler
-    assert shuffler.stay_on_album
-    assert all(b.disabled for b in at.button if b.label in leave_buttons)
+    options = ("same_album", "different_album", "different_band")
+    assert shuffler.locked_option is None
+    assert all(lock_button(at, o).proto.type == "secondary" for o in options)
+
+    at = lock_button(at, "same_album").click().run()
+    assert shuffler.locked_option == "same_album"
+    assert [lock_button(at, o).proto.type for o in options] == ["primary", "secondary", "secondary"]
+    assert lock_button(at, "same_album").label == ":material/lock:"
+
+    at = lock_button(at, "different_band").click().run()
+    assert shuffler.locked_option == "different_band"
+    assert [lock_button(at, o).proto.type for o in options] == ["secondary", "secondary", "primary"]
+
+    at = lock_button(at, "different_band").click().run()
+    assert shuffler.locked_option is None
+    assert not at.exception
+
+
+def test_locked_option_decides_every_auto_play():
+    at = AppTest.from_file("../app.py").run()
+    at = click(at, "Start")
+    at = lock_button(at, "same_album").click().run()
+    shuffler = at.session_state.shuffler
+    song = now_playing(at)
     for _ in range(10):
         shuffler.song_ended(shuffler.current.song_id)
         at = at.run()
         assert (now_playing(at).band_id, now_playing(at).album_id) == (song.band_id, song.album_id)
-    assert at.pills[0].value == "Stay on this album"
 
-    at.pills[0].set_value(None).run()
-    assert not at.session_state.shuffler.stay_on_album
-    assert not any(b.disabled for b in at.button if b.label in leave_buttons)
+    at = lock_button(at, "different_band").click().run()
+    for _ in range(5):
+        before = now_playing(at)
+        shuffler.song_ended(before.song_id)
+        at = at.run()
+        assert now_playing(at).band_id != before.band_id
+
+    at = click(at, "Different album")
+    assert shuffler.locked_option == "different_band"
     assert not at.exception
 
 

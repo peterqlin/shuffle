@@ -10,7 +10,7 @@ Pick an artist and Shuffle plays a random song from one of its albums in a small
 
 Each choice starts the next song right away. When a song finishes on its own, Shuffle picks the next one for you: option 1 (60%), option 2 (30%), and option 3 (10%).
 
-Turn on **Stay on this album** to keep playing songs from the current album. While it's on, songs that finish on their own are always followed by option 1, and the other two options are turned off.
+Each option has a lock button next to it. Lock an option to make it the only choice when a song finishes on its own. For example, lock option 1 to keep playing songs from the current album. Only one option can be locked at a time, and pressing the lock again unlocks it. The option buttons still work while one is locked.
 
 ## Run
 

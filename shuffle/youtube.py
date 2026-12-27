@@ -1,3 +1,4 @@
+import functools
 import json
 import re
 import unicodedata
@@ -43,6 +44,16 @@ def _band_aliases(band_name: str) -> list[str]:
     if alias:
         aliases.add(alias.group(1).lower())
     return sorted(aliases, key=len, reverse=True)
+
+
+def _band_pattern(band_name: str) -> re.Pattern:
+    """Any of the band's names as a whole word, so 'IVE' doesn't match inside 'Love Dive'."""
+    names = "|".join(re.escape(alias) for alias in _band_aliases(band_name))
+    return re.compile(rf"(?<![0-9a-z])(?:{names})(?![0-9a-z])")
+
+
+def _without_band(text: str, band_name: str) -> str:
+    return _band_pattern(band_name).sub(" ", text)
 
 
 def _normalize(text: str) -> str:
@@ -110,8 +121,7 @@ def title_matches(video_title: str, band_name: str, song_title: str) -> bool:
     if not version_tags(song_title) <= version_tags(video_title):
         return False
     text = MENTION.sub(" ", TRACK_NUMBER.sub("", video_title.lower()))
-    for alias in _band_aliases(band_name):
-        text = text.replace(alias, " ")
+    text = _without_band(text, band_name)
     if _variant_words(AUDIO_VARIANT_WORDS, text, song_title):
         return False
     text = TAG_WORDS.sub(" ", text)
@@ -224,17 +234,86 @@ def _not_fan_video(entry: dict, band_name: str, title: str) -> bool:
     return _right_length(entry) and not _variant_words(FAN_VIDEO_WORDS, video_title, title)
 
 
+LYRIC_CHANNEL_VIDEOS = "https://www.youtube.com/channel/UCmth4hMyizG-_W9jidBqs_A/videos"
+LYRIC_TAG = re.compile(r"\((?:[^()]|\([^()]*\))*\)|\[[^\[\]]*\]")
+LYRIC_WORDS = re.compile(r"\b(?:color coded|lyrics?)\b|가사")
+BAND_MARK = " \0band\0 "
+QUOTED = re.compile(r"['‘’\"“”](.+)['‘’\"“”]")
+
+
+@functools.cache
+def lyric_videos() -> tuple[dict, ...]:
+    """Every upload on Jaeguchi's color coded lyrics channel, newest first.
+
+    These play the album track alone, without the intros, outros and sound effects a
+    music video often adds.
+    """
+    opts = {"quiet": True, "no_warnings": True, "skip_download": True, "extract_flat": True}
+    try:
+        with yt_dlp.YoutubeDL(opts) as ydl:
+            result = ydl.extract_info(LYRIC_CHANNEL_VIDEOS, download=False)
+    except yt_dlp.utils.DownloadError:
+        return ()
+    return tuple(entry for entry in result.get("entries") or () if entry.get("id"))
+
+
+def _without_lyric_tags(title: str) -> str:
+    """The title without tags like '(Color Coded Lyrics)', '[Color Coded HAN|ROM|ENG]' or the word 'Lyrics'."""
+    title = LYRIC_TAG.sub(lambda m: " " if LYRIC_WORDS.search(m.group()) else m.group(), title)
+    return LYRIC_WORDS.sub(" ", title)
+
+
+def lyric_video_matches(video_title: str, band_name: str, song_title: str) -> bool:
+    """True when a lyric channel title, such as "IVE (아이브) 'Wild Bird' (Color Coded Lyrics)", is the song.
+
+    The title has to name the group outside parentheses, so a member's credit like "LISA (BLACKPINK)"
+    on another act's song doesn't count. The quoted part may be the song on its own, so a featured
+    artist or member credit before it, as in "BLACKPINK Rosé 'Hard to Love'", is allowed, as long
+    as nothing outside the quotes marks another version.
+    """
+    text = _without_lyric_tags(unicodedata.normalize("NFKC", video_title).lower())
+    if BAND_MARK not in LYRIC_TAG.sub(" ", _band_pattern(band_name).sub(BAND_MARK, text)):
+        return False
+    if _variant_words(FAN_VIDEO_WORDS, text, song_title):
+        return False
+    if "full album" in text:
+        return False
+    if title_matches(text, band_name, song_title):
+        return True
+    quoted = QUOTED.search(text)
+    if not quoted:
+        return False
+    outside = text[: quoted.start()] + " " + text[quoted.end() :]
+    if VERSION_TAG.search(outside) or _variant_words(AUDIO_VARIANT_WORDS, outside, song_title):
+        return False
+    return title_matches(quoted.group(1), band_name, song_title)
+
+
+def find_lyric_video(band_name: str, title: str) -> str | None:
+    """The watch URL of an embeddable Jaeguchi lyric video of the song, or None if there isn't one."""
+    for entry in lyric_videos():
+        if not _right_length(entry) or not lyric_video_matches(entry.get("title") or "", band_name, title):
+            continue
+        if is_embeddable(entry["id"]):
+            return watch_url(entry["id"])
+    return None
+
+
 FALLBACKS = (_close_match, _names_song, _not_fan_video, lambda entry, band_name, title: True)
 
 
 def find_video_url(band_name: str, title: str) -> str | None:
-    """Search YouTube for an embeddable video of a song and return its watch URL.
+    """Find an embeddable video of a song and return its watch URL.
 
-    An official upload is preferred. When none passes, the best other result is used,
+    A Jaeguchi lyric video comes first. Without one, YouTube is searched and an official
+    upload is preferred. When none passes, the best other result is used,
     trying in turn a close title match from any channel, a video whose title names the
     song, any video of song length that isn't a fan video, and finally the top result.
     None means the searches returned nothing embeddable at all.
     """
+    lyric_url = find_lyric_video(band_name, title)
+    if lyric_url:
+        return lyric_url
     name = search_name(band_name)
     results: dict[str, dict] = {}
     for query in (f"{name} {title}", f"{name} {title} official audio", f"{name} - Topic {title}"):

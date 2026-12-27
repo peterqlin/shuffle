@@ -57,6 +57,46 @@ def test_title_rejects_other_songs_and_versions(video_title, band, song):
     assert not title_matches(video_title, band, song)
 
 
+def test_band_name_is_only_removed_as_a_whole_word():
+    assert title_matches("IVE 'LOVE DIVE' Official MV", "IVE", "Love Dive")
+
+
+@pytest.mark.parametrize(
+    ("video_title", "band", "song"),
+    [
+        ("IVE (아이브) 'Looks Can Kill' (Color Coded Lyrics)", "IVE", "Looks Can Kill"),
+        ("IVE 'LOVE DIVE' Lyrics (아이브 LOVE DIVE 가사) (Color Coded Lyrics)", "IVE", "Love Dive"),
+        ("BLACKPINK - Kill This Love (Color Coded Lyrics Eng/Rom/Han/가사)", "BLACKPINK", "Kill This Love"),
+        ("(G)I-DLE (여자아이들) 'LATATA' Lyrics [Color Coded HAN|ROM|ENG]", "i-dle ((G)I-DLE)", "Latata"),
+        ("(G)I-DLE Allergy Lyrics ((여자)아이들 Allergy 가사) (Color Coded Lyrics)", "i-dle ((G)I-DLE)", "Allergy"),
+        ("BLACKPINK Rosé 'Hard to Love' Lyrics (Color Coded Lyrics)", "BLACKPINK", "Hard to Love"),
+        ("TWICE (트와이스) feat. Megan Thee Stallion 'Strategy' (Color Coded Lyrics)", "TWICE", "Strategy"),
+        ("LE SSERAFIM, ILLIT, and KATSEYE 'Iconic by Mistake' (Color Coded Lyrics)", "KATSEYE", "Iconic by Mistake"),
+        ("NewJeans (뉴진스) 'GODS' Lyrics (Color Coded Lyrics) | League of Legends - Worlds 2023 Anthem", "NewJeans", "Gods"),
+        ("ILLIT (아일릿) 'It's Me' (Color Coded Lyrics)", "ILLIT", "It's Me"),
+    ],
+)
+def test_lyric_video_matches(video_title, band, song):
+    assert youtube.lyric_video_matches(video_title, band, song)
+
+
+@pytest.mark.parametrize(
+    ("video_title", "band", "song"),
+    [
+        ("BABYMONSTER WILD Lyrics (Color Coded Lyrics)", "IVE", "Wild"),
+        ("TWS (투어스) 'Love Options (Cover)' (BESTie(베스티) 'Love Options') (Color Coded Lyrics)", "TWS", "Love Options"),
+        ("ITZY - MAFIA In the morning (English ver.) Lyrics (Color Coded Lyrics)", "ITZY", "In the Morning"),
+        ("(G)I-DLE - LATATA (English Ver.) (Color Coded Lyrics)", "i-dle ((G)I-DLE)", "Latata"),
+        ("BABYMONSTER 'BATTER UP' Lyrics (베이비몬스터 BATTER UP 가사) (Color Coded Lyrics)", "BABYMONSTER", "Batter Up (7 version)"),
+        ("BLACKPINK - 'DDU-DU DDU-DU' (JAPANESE VER) 日本語/歌詞 (Color Coded Lyrics Eng/Rom/Kan)", "BLACKPINK", "Ddu-Du Ddu-Du (뚜두뚜두)"),
+        ("[FULL ALBUM] KATSEYE (캣츠아이) 'WILD' Lyrics (Color Coded Lyrics by Edyul)", "KATSEYE", "Wild"),
+        ("iKON x LISA (BLACKPINK) - CLASSY SAVAGE (Pretty Savage) Lyrics (Color Coded Lyrics)", "BLACKPINK", "Pretty Savage"),
+    ],
+)
+def test_lyric_video_rejects_other_songs_and_versions(video_title, band, song):
+    assert not youtube.lyric_video_matches(video_title, band, song)
+
+
 def entry(title, channel, verified=True, duration=180):
     return {"title": title, "channel": channel, "channel_is_verified": verified, "duration": duration}
 
@@ -108,8 +148,9 @@ def result(video_id, title, channel="Some Fan", verified=None, duration=180):
 @pytest.fixture
 def fake_search(monkeypatch):
     """Serve the same results for every query and treat every video as embeddable unless listed."""
-    state = {"results": [], "blocked": set()}
+    state = {"results": [], "lyrics": [], "blocked": set()}
     monkeypatch.setattr(youtube, "_search", lambda query: state["results"])
+    monkeypatch.setattr(youtube, "lyric_videos", lambda: state["lyrics"])
     monkeypatch.setattr(youtube, "is_embeddable", lambda video_id: video_id not in state["blocked"])
     return state
 
@@ -119,6 +160,22 @@ def test_find_prefers_official_upload(fake_search):
         result("fanaudio001", "IVE - Wild Bird (Audio)"),
         result("official001", "Wild Bird", "IVE - Topic"),
     ]
+    assert find_video_url("IVE", "Wild Bird") == "https://www.youtube.com/watch?v=official001"
+
+
+def test_find_prefers_lyric_video_over_official_upload(fake_search):
+    fake_search["results"] = [result("official001", "Wild Bird", "IVE - Topic")]
+    fake_search["lyrics"] = [
+        result("lyricother", "IVE (아이브) 'Blackhole' (Color Coded Lyrics)"),
+        result("lyricwbird", "IVE (아이브) 'Wild Bird' (Color Coded Lyrics)"),
+    ]
+    assert find_video_url("IVE", "Wild Bird") == "https://www.youtube.com/watch?v=lyricwbird"
+
+
+def test_find_skips_lyric_video_that_cannot_be_embedded(fake_search):
+    fake_search["results"] = [result("official001", "Wild Bird", "IVE - Topic")]
+    fake_search["lyrics"] = [result("lyricwbird", "IVE (아이브) 'Wild Bird' (Color Coded Lyrics)")]
+    fake_search["blocked"] = {"lyricwbird"}
     assert find_video_url("IVE", "Wild Bird") == "https://www.youtube.com/watch?v=official001"
 
 

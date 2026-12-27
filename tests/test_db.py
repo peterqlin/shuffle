@@ -17,6 +17,7 @@ from shuffle.db import (
     save_links,
     seed,
     set_youtube_link,
+    use_lyric_videos,
 )
 
 
@@ -52,6 +53,24 @@ def test_populate_only_looks_up_missing_links(conn, tmp_path):
     looked_up = []
     populate_youtube_links(conn, lambda b, t: looked_up.append(t), links_path)
     assert looked_up == ["Tally"]
+
+
+def test_use_lyric_videos_replaces_saved_links(conn, tmp_path):
+    links_path = tmp_path / "links.json"
+    populate_youtube_links(conn, fake_finder, links_path)
+    lyric = "https://www.youtube.com/watch?v=lyricvenom1"
+    same = fake_finder("BLACKPINK", "Shut Down")
+    lyrics = {"Pink Venom": lyric, "Shut Down": same, "Tally": "https://www.youtube.com/watch?v=lyrictally1"}
+
+    changed = use_lyric_videos(conn, lambda band, title: lyrics.get(title), links_path)
+
+    assert changed == 2
+    links = load_links(links_path)["BLACKPINK"]["Born Pink"]
+    assert links["Pink Venom"] == lyric
+    assert links["Shut Down"] == same
+    assert links["Tally"] == lyrics["Tally"]
+    assert conn.execute("SELECT youtube_link FROM songs WHERE name = 'Pink Venom'").fetchone()[0] == lyric
+    assert links["Typa Girl"] == fake_finder("BLACKPINK", "Typa Girl")
 
 
 def test_set_youtube_link_updates_db_and_cache(conn, tmp_path):

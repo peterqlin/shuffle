@@ -33,8 +33,10 @@ The catalog covers 15 K-pop girl groups, taken from Wikipedia: every Korean stud
 
 ## Videos
 
-Every song gets a video during setup. Shuffle searches YouTube and prefers an official upload of that exact song: one from the group's own channel, its label or its official audio channel that isn't an alternate version such as sped up, remixed, live or in another language. When there's no official upload, it uses the closest match it can find, such as a lyric video or a fan upload of the audio, and skips covers, reactions and fancams where it can.
+Every song gets a video during setup. Shuffle first looks for the song on [Jaeguchi's](https://www.youtube.com/@jaeguchi) color coded lyrics channel. Those videos play the album track alone, without the intros, outros and sound effects music videos often add. Without one, Shuffle searches YouTube and prefers an official upload of that exact song: one from the group's own channel, its label or its official audio channel that isn't an alternate version such as sped up, remixed, live or in another language. When there's no official upload, it uses the closest match it can find, such as a lyric video or a fan upload of the audio, and skips covers, reactions and fancams where it can.
 
 Found links are saved. Running setup again only looks up songs that have no video yet, so it never replaces a video that's already saved, including ones you've changed yourself.
+
+To switch saved songs over to Jaeguchi's lyric videos, run `uv run python scripts/seed_db.py`. It rebuilds the database and points every song that has a lyric video at it, replacing any saved link, including ones you've changed yourself. Then it looks up videos for any songs still missing one.
 
 To change a song's video, use the box under the player. **Find another video** opens a YouTube search in a new tab. Paste the link you want and press **Save**. The new video plays right away and is kept from then on.

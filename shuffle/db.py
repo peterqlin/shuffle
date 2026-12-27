@@ -154,6 +154,42 @@ def populate_youtube_links(
     return found, len(rows) - found
 
 
+def use_lyric_videos(
+    conn: sqlite3.Connection,
+    finder: Finder | None = None,
+    links_path: Path | str = DEFAULT_LINKS_PATH,
+    on_result: Callable[[str, str, str], None] | None = None,
+) -> int:
+    """Point every song that has a Jaeguchi lyric video at it, replacing any saved link.
+
+    Returns how many songs changed.
+    """
+    if finder is None:
+        from shuffle.youtube import find_lyric_video as finder
+
+    rows = conn.execute(
+        """SELECT s.song_id, b.name, a.name, s.name, s.youtube_link
+           FROM songs s
+           JOIN albums a USING (album_id)
+           JOIN bands b ON b.band_id = a.band_id
+           ORDER BY s.song_id"""
+    ).fetchall()
+    changed = 0
+    for song_id, band_name, album_name, song_name, current in rows:
+        url = finder(band_name, song_name)
+        if url is None or url == current:
+            continue
+        changed += 1
+        if on_result:
+            on_result(band_name, song_name, url)
+        with conn:
+            conn.execute("UPDATE songs SET youtube_link = ? WHERE song_id = ?", (url, song_id))
+        links = load_links(links_path)
+        links.setdefault(band_name, {}).setdefault(album_name, {})[song_name] = url
+        save_links(links, links_path)
+    return changed
+
+
 def set_youtube_link(
     conn: sqlite3.Connection, song_id: int, url: str, links_path: Path | str = DEFAULT_LINKS_PATH
 ) -> None:

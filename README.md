@@ -12,6 +12,8 @@ Each choice starts the next song right away. When a song finishes on its own, Sh
 
 Each option has a lock button next to it. Lock an option to make it the only choice when a song finishes on its own. For example, lock option 1 to keep playing songs from the current album. Only one option can be locked at a time, and pressing the lock again unlocks it. The option buttons still work while one is locked.
 
+Press **Star** next to a song's title to add it to your favorites, and press it again to remove it. On the start screen, **Shuffle favorites** under "Listen to your favorites" plays only your starred songs in a shuffled order, and plays each one before any song repeats. **Next favorite** skips to the next one, and when a song finishes on its own the next favorite plays. Choosing one of the three options leaves your favorites and goes back to normal shuffling. Favorites are saved in `data/favorites.json`, which isn't checked into git.
+
 ## Run
 
 ```sh

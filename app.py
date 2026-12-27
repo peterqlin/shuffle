@@ -18,11 +18,13 @@ from shuffle.db import (
     load_catalog,
     set_youtube_link,
 )
+from shuffle.favorites import DEFAULT_FAVORITES_PATH, FavoriteKey, load_favorites, toggle_favorite
 from shuffle.player import Shuffler
 from shuffle.youtube_player import youtube_player
 
 DB_PATH = os.environ.get("SHUFFLE_DB_PATH", str(DEFAULT_DB_PATH))
 LINKS_PATH = os.environ.get("SHUFFLE_LINKS_PATH", str(DEFAULT_LINKS_PATH))
+FAVORITES_PATH = os.environ.get("SHUFFLE_FAVORITES_PATH", str(DEFAULT_FAVORITES_PATH))
 NEXT_OPTIONS = {
     "same_album": "Another song from this album",
     "different_album": "Different album",
@@ -96,6 +98,34 @@ bands, albums, catalog = load_data(DB_PATH, LINKS_PATH)
 if "shuffler" not in st.session_state:
     st.session_state.shuffler = Shuffler(catalog)
 shuffler: Shuffler = st.session_state.shuffler
+favorites = load_favorites(FAVORITES_PATH)
+
+
+def favorite_key(song: Song) -> FavoriteKey:
+    return bands[song.band_id].name, albums[song.album_id].name, song.name
+
+
+def favorite_songs(keys: set[FavoriteKey]) -> list[Song]:
+    return [
+        song
+        for band_albums in shuffler.catalog.values()
+        for songs in band_albums.values()
+        for song in songs
+        if favorite_key(song) in keys
+    ]
+
+
+def star_button(song: Song) -> None:
+    starred = favorite_key(song) in favorites
+    if st.button(
+        "Starred" if starred else "Star",
+        key="star",
+        icon=":material/star:",
+        type="primary" if starred else "secondary",
+        help="Remove from your favorites" if starred else "Add to your favorites",
+    ):
+        shuffler.update_playlist(favorite_songs(toggle_favorite(favorite_key(song), FAVORITES_PATH)))
+        st.rerun()
 
 st.title("Shuffle")
 
@@ -112,14 +142,27 @@ def start_screen() -> None:
         shuffler.start(band_id)
         st.rerun()
 
+    st.subheader("Listen to your favorites")
+    songs = favorite_songs(favorites)
+    if songs:
+        st.caption(f"{len(songs)} starred {'song' if len(songs) == 1 else 'songs'}")
+    else:
+        st.caption("Star songs while they play to add them here.")
+    if st.button("Shuffle favorites", icon=":material/star:", disabled=not songs, use_container_width=True):
+        shuffler.start_playlist(songs)
+        st.rerun()
+
 
 def now_playing_screen() -> None:
     song = shuffler.current
     band = bands[song.band_id]
 
     with st.container(border=True):
-        st.caption("NOW PLAYING")
-        st.header(song.name)
+        st.caption("NOW PLAYING · FAVORITES" if shuffler.playlist else "NOW PLAYING")
+        title, star = st.columns([5, 1], vertical_alignment="center")
+        title.header(song.name)
+        with star:
+            star_button(song)
         st.markdown(f"**{band.name}** · *{album_label(song.album_id)}*")
         if band.members:
             st.caption(f"Members: {band.members}")
@@ -132,6 +175,9 @@ def now_playing_screen() -> None:
         video_replacer(song, band)
 
     st.write("What next?")
+    if shuffler.playlist and st.button("Next favorite", icon=":material/star:", type="primary", width="stretch"):
+        shuffler.next_in_playlist()
+        st.rerun()
     for column, (option, label) in zip(st.columns([3, 2, 2]), NEXT_OPTIONS.items()):
         with column, st.container(horizontal=True, gap="small"):
             if st.button(label, width="stretch"):

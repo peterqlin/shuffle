@@ -19,6 +19,8 @@ class Shuffler:
         self.current: Song | None = None
         self.history: list[Song] = []
         self.locked_option: str | None = None
+        self.playlist: list[Song] | None = None
+        self.playlist_queue: deque[Song] = deque()
 
     def _refill(self, key: tuple[int, int]) -> deque[Song]:
         band_id, album_id = key
@@ -39,6 +41,10 @@ class Shuffler:
             queue = self._refill(key)
         song = queue.popleft()
         self.last_played[key] = song
+        self.playlist = None
+        return self._play(song)
+
+    def _play(self, song: Song) -> Song:
         self.current = song
         self.history.append(song)
         return song
@@ -68,6 +74,39 @@ class Shuffler:
         others = [b for b in bands if b != current.band_id] or bands
         return self.start(self.rng.choice(others))
 
+    def start_playlist(self, songs: list[Song]) -> Song:
+        """Shuffle through only these songs until one of the album or band options is chosen."""
+        if not songs:
+            raise ValueError("playlist is empty")
+        self.playlist = list(songs)
+        self.playlist_queue = deque()
+        return self.next_in_playlist()
+
+    def next_in_playlist(self) -> Song:
+        if not self.playlist:
+            raise RuntimeError("no playlist is playing; call start_playlist() first")
+        if not self.playlist_queue:
+            songs = list(self.playlist)
+            self.rng.shuffle(songs)
+            if len(songs) > 1 and songs[0] == self.current:
+                swap = self.rng.randrange(1, len(songs))
+                songs[0], songs[swap] = songs[swap], songs[0]
+            self.playlist_queue = deque(songs)
+        return self._play(self.playlist_queue.popleft())
+
+    def update_playlist(self, songs: list[Song]) -> None:
+        """Change which songs the playing playlist holds, keeping the queued order of those that stay.
+        An empty playlist stops playlist mode."""
+        if self.playlist is None:
+            return
+        if not songs:
+            self.playlist = None
+            self.playlist_queue = deque()
+            return
+        ids = {s.song_id for s in songs}
+        self.playlist = list(songs)
+        self.playlist_queue = deque(s for s in self.playlist_queue if s.song_id in ids)
+
     def replace_song(self, song: Song) -> None:
         """Swap in an updated copy of a song (e.g. a new youtube_link) everywhere it's held."""
 
@@ -80,6 +119,9 @@ class Shuffler:
             self.queues[key] = deque(swap(s) for s in queue)
         self.last_played = {key: swap(s) for key, s in self.last_played.items()}
         self.history = [swap(s) for s in self.history]
+        if self.playlist is not None:
+            self.playlist = [swap(s) for s in self.playlist]
+        self.playlist_queue = deque(swap(s) for s in self.playlist_queue)
         if self.current is not None:
             self.current = swap(self.current)
 
@@ -90,9 +132,11 @@ class Shuffler:
         self.locked_option = None if self.locked_option == option else option
 
     def auto_next(self) -> Song:
-        """Play the locked option if there is one, otherwise pick one of the three options at random,
-        weighted by AUTO_NEXT_WEIGHTS."""
+        """Play the next playlist song while a playlist is playing. Otherwise play the locked option
+        if there is one, or pick one of the three options at random, weighted by AUTO_NEXT_WEIGHTS."""
         self._require_current()
+        if self.playlist:
+            return self.next_in_playlist()
         if self.locked_option is not None:
             return getattr(self, self.locked_option)()
         option = self.rng.choices(list(AUTO_NEXT_WEIGHTS), weights=list(AUTO_NEXT_WEIGHTS.values()))[0]

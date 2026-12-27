@@ -8,6 +8,7 @@ from streamlit.testing.v1 import AppTest
 
 from shuffle import youtube
 from shuffle.db import DEFAULT_DB_PATH, DEFAULT_LINKS_PATH, load_links
+from shuffle.favorites import load_favorites, save_favorites
 from shuffle.youtube import video_id
 
 NEW_VIDEO = "https://youtu.be/VQo4hyWfBQ4?si=shared"
@@ -21,6 +22,7 @@ def isolated_data(tmp_path, monkeypatch):
     shutil.copy(DEFAULT_LINKS_PATH, links_path)
     monkeypatch.setenv("SHUFFLE_DB_PATH", str(db_path))
     monkeypatch.setenv("SHUFFLE_LINKS_PATH", str(links_path))
+    monkeypatch.setenv("SHUFFLE_FAVORITES_PATH", str(tmp_path / "favorites.json"))
     monkeypatch.setattr(youtube, "find_video_url", lambda band_name, title: None)
     return db_path, links_path
 
@@ -201,4 +203,77 @@ def test_full_flow():
     at = click(at, "Change band")
     assert now_playing(at) is None
     assert any(b.label == "Start" for b in at.button)
+    assert not at.exception
+
+
+def test_favorites_button_disabled_until_a_song_is_starred():
+    at = AppTest.from_file("../app.py").run()
+    assert any(s.value == "Listen to your favorites" for s in at.subheader)
+    assert next(b for b in at.button if b.label == "Shuffle favorites").disabled
+
+
+def song_key(db_path, song_id: int) -> tuple[str, str, str]:
+    with sqlite3.connect(db_path) as conn:
+        return conn.execute(
+            """SELECT b.name, a.name, s.name FROM songs s
+               JOIN albums a USING (album_id) JOIN bands b ON b.band_id = a.band_id
+               WHERE s.song_id = ?""",
+            (song_id,),
+        ).fetchone()
+
+
+def test_star_saves_names_and_unstar_removes(isolated_data, tmp_path):
+    db_path, _ = isolated_data
+    favorites_path = tmp_path / "favorites.json"
+    at = AppTest.from_file("../app.py").run()
+    at = click(at, "Start")
+    song = now_playing(at)
+    assert at.button(key="star").label == "Star"
+
+    at = at.button(key="star").click().run()
+    assert load_favorites(favorites_path) == {song_key(db_path, song.song_id)}
+    assert at.button(key="star").label == "Starred"
+
+    at = at.button(key="star").click().run()
+    assert load_favorites(favorites_path) == set()
+    assert not at.exception
+
+
+def test_shuffle_favorites_plays_only_starred_songs(isolated_data, tmp_path):
+    db_path, _ = isolated_data
+    at = AppTest.from_file("../app.py").run()
+    catalog = at.session_state.shuffler.catalog
+    starred = {songs[0].song_id for albums in catalog.values() for songs in list(albums.values())[:1]}
+    save_favorites({song_key(db_path, i) for i in starred} | {("No Band", "No Album", "No Song")}, tmp_path / "favorites.json")
+    at = at.run()
+    assert any(f"{len(starred)} starred songs" in c.value for c in at.caption)
+
+    at = click(at, "Shuffle favorites")
+    assert now_playing(at).song_id in starred
+    assert any("FAVORITES" in c.value for c in at.caption)
+    shuffler = at.session_state.shuffler
+    for _ in range(len(starred) * 2):
+        shuffler.song_ended(shuffler.current.song_id)
+        at = at.run()
+        assert now_playing(at).song_id in starred
+    at = click(at, "Next favorite")
+    assert now_playing(at).song_id in starred
+
+    at = click(at, "Different band")
+    assert shuffler.playlist is None
+    assert not any(b.label == "Next favorite" for b in at.button)
+    assert not at.exception
+
+
+def test_unstarring_last_favorite_leaves_favorites(isolated_data, tmp_path):
+    db_path, _ = isolated_data
+    at = AppTest.from_file("../app.py").run()
+    first = next(iter(next(iter(at.session_state.shuffler.catalog.values())).values()))[0]
+    save_favorites({song_key(db_path, first.song_id)}, tmp_path / "favorites.json")
+    at = click(at.run(), "Shuffle favorites")
+    assert now_playing(at) == first
+
+    at = at.button(key="star").click().run()
+    assert at.session_state.shuffler.playlist is None
+    assert not any(b.label == "Next favorite" for b in at.button)
     assert not at.exception

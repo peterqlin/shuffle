@@ -185,3 +185,53 @@ def test_song_ended_before_start_does_nothing(shuffler):
 def test_options_require_start(shuffler):
     with pytest.raises(RuntimeError):
         shuffler.same_album()
+
+
+def songs_by_id(shuffler, ids):
+    return [s for albums in shuffler.catalog.values() for songs in albums.values() for s in songs if s.song_id in ids]
+
+
+def test_playlist_plays_every_song_before_repeating(shuffler):
+    playlist = songs_by_id(shuffler, {1, 6, 12, 15})
+    played = [shuffler.start_playlist(playlist)] + [shuffler.next_in_playlist() for _ in range(3)]
+    assert sorted(s.song_id for s in played) == [1, 6, 12, 15]
+    for _ in range(50):
+        before = shuffler.current
+        assert shuffler.auto_next() != before
+
+
+def test_playlist_ignores_locked_option(shuffler):
+    shuffler.toggle_lock("different_band")
+    playlist = songs_by_id(shuffler, {1, 2})
+    shuffler.start_playlist(playlist)
+    for _ in range(20):
+        assert shuffler.auto_next().song_id in {1, 2}
+
+
+def test_album_options_leave_playlist(shuffler):
+    shuffler.start_playlist(songs_by_id(shuffler, {1, 2}))
+    shuffler.different_band()
+    assert shuffler.playlist is None
+    assert shuffler.current.band_id != 1
+
+
+def test_update_playlist_drops_removed_songs_from_queue(shuffler):
+    shuffler.start_playlist(songs_by_id(shuffler, {1, 2, 3}))
+    shuffler.update_playlist(songs_by_id(shuffler, {1, 2}))
+    for _ in range(10):
+        assert shuffler.next_in_playlist().song_id in {1, 2}
+    shuffler.update_playlist([])
+    assert shuffler.playlist is None
+    with pytest.raises(RuntimeError):
+        shuffler.next_in_playlist()
+
+
+def test_update_playlist_without_playlist_does_nothing(shuffler):
+    shuffler.start(1)
+    shuffler.update_playlist(songs_by_id(shuffler, {1}))
+    assert shuffler.playlist is None
+
+
+def test_start_playlist_rejects_empty(shuffler):
+    with pytest.raises(ValueError):
+        shuffler.start_playlist([])

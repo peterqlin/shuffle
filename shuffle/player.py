@@ -21,6 +21,8 @@ class Shuffler:
         self.locked_option: str | None = None
         self.playlist: list[Song] | None = None
         self.playlist_queue: deque[Song] = deque()
+        self.up_next: deque[Song] = deque()
+        self.playing_queued = False
 
     def _refill(self, key: tuple[int, int]) -> deque[Song]:
         band_id, album_id = key
@@ -44,8 +46,9 @@ class Shuffler:
         self.playlist = None
         return self._play(song)
 
-    def _play(self, song: Song) -> Song:
+    def _play(self, song: Song, queued: bool = False) -> Song:
         self.current = song
+        self.playing_queued = queued
         self.history.append(song)
         return song
 
@@ -74,15 +77,27 @@ class Shuffler:
         others = [b for b in bands if b != current.band_id] or bands
         return self.start(self.rng.choice(others))
 
-    def play_song(self, song: Song) -> Song:
-        """Play a chosen song now, taking it out of its album's queue so it doesn't come up again
-        before the rest of the album. Leaves any playlist."""
+    def _play_queued(self, song: Song) -> Song:
+        """Play a song the user picked, taking it out of its album's queue so it doesn't come up
+        again before the rest of the album."""
         key = (song.band_id, song.album_id)
         self.last_played[key] = song
         queue = self.queues.get(key) or self._refill(key)
         self.queues[key] = deque(s for s in queue if s.song_id != song.song_id)
-        self.playlist = None
-        return self._play(song)
+        return self._play(song, queued=True)
+
+    def enqueue(self, song: Song) -> bool:
+        """Add a song to the up-next queue, which plays before autoplay picks anything. If the queue
+        is empty and the song playing wasn't queued, the song plays now instead. Returns whether it
+        started playing."""
+        if self.up_next or self.playing_queued:
+            self.up_next.append(song)
+            return False
+        self._play_queued(song)
+        return True
+
+    def remove_from_queue(self, index: int) -> None:
+        del self.up_next[index]
 
     def start_playlist(self, songs: list[Song]) -> Song:
         """Shuffle through only these songs until one of the album or band options is chosen."""
@@ -132,6 +147,7 @@ class Shuffler:
         if self.playlist is not None:
             self.playlist = [swap(s) for s in self.playlist]
         self.playlist_queue = deque(swap(s) for s in self.playlist_queue)
+        self.up_next = deque(swap(s) for s in self.up_next)
         if self.current is not None:
             self.current = swap(self.current)
 
@@ -142,9 +158,12 @@ class Shuffler:
         self.locked_option = None if self.locked_option == option else option
 
     def auto_next(self) -> Song:
-        """Play the next playlist song while a playlist is playing. Otherwise play the locked option
-        if there is one, or pick one of the three options at random, weighted by AUTO_NEXT_WEIGHTS."""
+        """Play the next song in the up-next queue if there is one, or the next playlist song while a
+        playlist is playing. Otherwise play the locked option if there is one, or pick one of the
+        three options at random, weighted by AUTO_NEXT_WEIGHTS."""
         self._require_current()
+        if self.up_next:
+            return self._play_queued(self.up_next.popleft())
         if self.playlist:
             return self.next_in_playlist()
         if self.locked_option is not None:

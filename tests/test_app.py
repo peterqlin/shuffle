@@ -279,17 +279,48 @@ def test_unstarring_last_favorite_leaves_favorites(isolated_data, tmp_path):
     assert not at.exception
 
 
-def test_search_plays_chosen_song_and_clears():
+def find_song(at: AppTest, name: str):
+    return next(
+        s for albums in at.session_state.shuffler.catalog.values() for songs in albums.values() for s in songs if s.name == name
+    )
+
+
+def test_search_plays_first_pick_and_queues_the_rest():
     at = AppTest.from_file("../app.py").run()
     at = click(at, "Start")
     search = at.selectbox(key="song_search")
     assert search.value is None
-    target = next(s for albums in at.session_state.shuffler.catalog.values() for songs in albums.values() for s in songs if s.name == "Super in Love")
-    assert "Super in Love — ILLIT" in search.format_func(target.song_id)
+    first, second = find_song(at, "Super in Love"), find_song(at, "Mr. Vampire")
+    assert "Super in Love — ILLIT" in search.format_func(first.song_id)
 
-    at = search.select(target.song_id).run()
-    assert now_playing(at) == target
+    at = search.select(first.song_id).run()
+    assert now_playing(at) == first
     assert at.header[0].value == "Super in Love"
     assert at.selectbox(key="song_search").value is None
+    assert not any("Up next" in e.label for e in at.expander)
     assert_player_shows_current_song(at)
+
+    at = at.selectbox(key="song_search").select(second.song_id).run()
+    assert now_playing(at) == first
+    assert any(e.label == "Up next (1)" for e in at.expander)
+    assert any("Mr. Vampire" in m.value and "ITZY" in m.value for m in at.markdown)
+
+    shuffler = at.session_state.shuffler
+    shuffler.song_ended(first.song_id)
+    at = at.run()
+    assert now_playing(at) == second
+    assert not any("Up next" in e.label for e in at.expander)
+    assert not at.exception
+
+
+def test_remove_button_takes_song_off_queue():
+    at = AppTest.from_file("../app.py").run()
+    at = click(at, "Start")
+    first, second = find_song(at, "Super in Love"), find_song(at, "Mr. Vampire")
+    at = at.selectbox(key="song_search").select(first.song_id).run()
+    at = at.selectbox(key="song_search").select(second.song_id).run()
+
+    at = at.button(key="unqueue-0").click().run()
+    assert not at.session_state.shuffler.up_next
+    assert not any("Up next" in e.label for e in at.expander)
     assert not at.exception

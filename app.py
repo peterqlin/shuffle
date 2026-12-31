@@ -132,12 +132,13 @@ def song_label(song: Song) -> str:
     return f"{song.name} — {bands[song.band_id].name} · {album_label(song.album_id)}"
 
 
-def play_searched_song() -> None:
+def queue_searched_song() -> None:
     song_id = st.session_state.song_search
     if song_id is None:
         return
     song = next(s for s in all_songs() if s.song_id == song_id)
-    shuffler.play_song(song)
+    if not shuffler.enqueue(song):
+        st.toast(f"Added “{song.name}” to the queue")
     st.session_state.song_search = None
 
 
@@ -151,8 +152,20 @@ def song_search() -> None:
         placeholder="Type part of a song name",
         filter_mode="contains",
         key="song_search",
-        on_change=play_searched_song,
+        on_change=queue_searched_song,
     )
+
+
+def up_next_list() -> None:
+    if not shuffler.up_next:
+        return
+    with st.expander(f"Up next ({len(shuffler.up_next)})", expanded=True):
+        for i, queued in enumerate(shuffler.up_next):
+            label, remove = st.columns([12, 1], vertical_alignment="center")
+            label.markdown(f"{i + 1}. **{queued.name}** — {bands[queued.band_id].name}")
+            if remove.button(":material/close:", key=f"unqueue-{i}", type="tertiary", help="Remove from the queue"):
+                shuffler.remove_from_queue(i)
+                st.rerun()
 
 
 def start_screen() -> None:
@@ -220,6 +233,7 @@ def now_playing_screen() -> None:
                 st.rerun()
 
     song_search()
+    up_next_list()
 
     if st.button("Change band", type="tertiary"):
         shuffler.current = None

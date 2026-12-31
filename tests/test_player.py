@@ -237,13 +237,81 @@ def test_start_playlist_rejects_empty(shuffler):
         shuffler.start_playlist([])
 
 
-def test_play_song_plays_it_and_drops_it_from_its_album_queue(shuffler):
+def test_enqueue_with_empty_queue_plays_now_and_drops_song_from_album_queue(shuffler):
     shuffler.start(1)
-    shuffler.start_playlist(songs_by_id(shuffler, {1, 2}))
     target = shuffler.catalog[2][20][3]
-    assert shuffler.play_song(target) == shuffler.current == target
-    assert shuffler.playlist is None
-    assert shuffler.history[-1] == target
+    assert shuffler.enqueue(target) is True
+    assert shuffler.current == shuffler.history[-1] == target
+    assert not shuffler.up_next
     rest = [shuffler.same_album() for _ in range(4)]
     assert target not in rest
     assert {s.album_id for s in rest} == {20}
+
+
+def test_queue_plays_in_order_before_autoplay(shuffler):
+    shuffler.start(1)
+    first, second, third = shuffler.catalog[2][20][0], shuffler.catalog[3][30][0], shuffler.catalog[2][21][1]
+    assert shuffler.enqueue(first) is True
+    assert shuffler.enqueue(second) is False
+    assert shuffler.enqueue(third) is False
+    assert shuffler.current == first
+    assert list(shuffler.up_next) == [second, third]
+
+    assert shuffler.song_ended(first.song_id) == second
+    assert shuffler.song_ended(second.song_id) == third
+    assert not shuffler.up_next
+    assert shuffler.playing_queued
+    after = shuffler.song_ended(third.song_id)
+    assert after is shuffler.current
+    assert not shuffler.playing_queued
+
+
+def test_enqueue_plays_now_again_once_autoplay_resumes(shuffler):
+    shuffler.start(1)
+    first = shuffler.catalog[2][20][0]
+    shuffler.enqueue(first)
+    shuffler.song_ended(first.song_id)
+    target = shuffler.catalog[3][30][0]
+    assert shuffler.enqueue(target) is True
+    assert shuffler.current == target
+
+
+def test_options_keep_queue_for_next_autoplay(shuffler):
+    shuffler.start(1)
+    first, second = shuffler.catalog[2][20][0], shuffler.catalog[3][30][0]
+    shuffler.enqueue(first)
+    shuffler.enqueue(second)
+    shuffler.different_album()
+    assert list(shuffler.up_next) == [second]
+    assert shuffler.enqueue(first) is False
+    assert shuffler.song_ended(shuffler.current.song_id) == second
+
+
+def test_queue_comes_before_locked_option_and_playlist(shuffler):
+    shuffler.toggle_lock("different_band")
+    favorite = songs_by_id(shuffler, {1})
+    shuffler.start_playlist(favorite)
+    queued, later = shuffler.catalog[2][20][0], shuffler.catalog[2][20][1]
+    shuffler.enqueue(queued)
+    shuffler.enqueue(later)
+    assert shuffler.song_ended(queued.song_id) == later
+    assert shuffler.song_ended(later.song_id) == favorite[0]
+
+
+def test_remove_from_queue(shuffler):
+    shuffler.start(1)
+    a, b, c = (shuffler.catalog[2][20][n] for n in range(3))
+    for song in (a, b, c):
+        shuffler.enqueue(song)
+    shuffler.remove_from_queue(0)
+    assert list(shuffler.up_next) == [c]
+
+
+def test_replace_song_updates_queued_copy(shuffler):
+    shuffler.start(1)
+    a, b = shuffler.catalog[2][20][0], shuffler.catalog[2][20][1]
+    shuffler.enqueue(a)
+    shuffler.enqueue(b)
+    updated = replace(b, youtube_link="https://www.youtube.com/watch?v=VQo4hyWfBQ4")
+    shuffler.replace_song(updated)
+    assert list(shuffler.up_next) == [updated]

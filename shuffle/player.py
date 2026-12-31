@@ -74,6 +74,16 @@ class Shuffler:
         others = [b for b in bands if b != current.band_id] or bands
         return self.start(self.rng.choice(others))
 
+    def play_song(self, song: Song) -> Song:
+        """Play a chosen song now, taking it out of its album's queue so it doesn't come up again
+        before the rest of the album. Leaves any playlist."""
+        key = (song.band_id, song.album_id)
+        self.last_played[key] = song
+        queue = self.queues.get(key) or self._refill(key)
+        self.queues[key] = deque(s for s in queue if s.song_id != song.song_id)
+        self.playlist = None
+        return self._play(song)
+
     def start_playlist(self, songs: list[Song]) -> Song:
         """Shuffle through only these songs until one of the album or band options is chosen."""
         if not songs:

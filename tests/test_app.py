@@ -277,3 +277,19 @@ def test_unstarring_last_favorite_leaves_favorites(isolated_data, tmp_path):
     assert at.session_state.shuffler.playlist is None
     assert not any(b.label == "Next favorite" for b in at.button)
     assert not at.exception
+
+
+def test_search_plays_chosen_song_and_clears():
+    at = AppTest.from_file("../app.py").run()
+    at = click(at, "Start")
+    search = at.selectbox(key="song_search")
+    assert search.value is None
+    target = next(s for albums in at.session_state.shuffler.catalog.values() for songs in albums.values() for s in songs if s.name == "Super in Love")
+    assert "Super in Love — ILLIT" in search.format_func(target.song_id)
+
+    at = search.select(target.song_id).run()
+    assert now_playing(at) == target
+    assert at.header[0].value == "Super in Love"
+    assert at.selectbox(key="song_search").value is None
+    assert_player_shows_current_song(at)
+    assert not at.exception

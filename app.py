@@ -101,18 +101,16 @@ shuffler: Shuffler = st.session_state.shuffler
 favorites = load_favorites(FAVORITES_PATH)
 
 
+def all_songs() -> list[Song]:
+    return [song for band_albums in shuffler.catalog.values() for songs in band_albums.values() for song in songs]
+
+
 def favorite_key(song: Song) -> FavoriteKey:
     return bands[song.band_id].name, albums[song.album_id].name, song.name
 
 
 def favorite_songs(keys: set[FavoriteKey]) -> list[Song]:
-    return [
-        song
-        for band_albums in shuffler.catalog.values()
-        for songs in band_albums.values()
-        for song in songs
-        if favorite_key(song) in keys
-    ]
+    return [song for song in all_songs() if favorite_key(song) in keys]
 
 
 def star_button(song: Song) -> None:
@@ -128,6 +126,33 @@ def star_button(song: Song) -> None:
         st.rerun()
 
 st.title("Shuffle")
+
+
+def song_label(song: Song) -> str:
+    return f"{song.name} — {bands[song.band_id].name} · {album_label(song.album_id)}"
+
+
+def play_searched_song() -> None:
+    song_id = st.session_state.song_search
+    if song_id is None:
+        return
+    song = next(s for s in all_songs() if s.song_id == song_id)
+    shuffler.play_song(song)
+    st.session_state.song_search = None
+
+
+def song_search() -> None:
+    songs = {song.song_id: song for song in sorted(all_songs(), key=lambda s: (s.name.casefold(), s.song_id))}
+    st.selectbox(
+        "Search for a song",
+        options=list(songs),
+        index=None,
+        format_func=lambda song_id: song_label(songs[song_id]),
+        placeholder="Type part of a song name",
+        filter_mode="contains",
+        key="song_search",
+        on_change=play_searched_song,
+    )
 
 
 def start_screen() -> None:
@@ -193,6 +218,8 @@ def now_playing_screen() -> None:
             ):
                 shuffler.toggle_lock(option)
                 st.rerun()
+
+    song_search()
 
     if st.button("Change band", type="tertiary"):
         shuffler.current = None

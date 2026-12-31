@@ -235,3 +235,15 @@ def test_update_playlist_without_playlist_does_nothing(shuffler):
 def test_start_playlist_rejects_empty(shuffler):
     with pytest.raises(ValueError):
         shuffler.start_playlist([])
+
+
+def test_play_song_plays_it_and_drops_it_from_its_album_queue(shuffler):
+    shuffler.start(1)
+    shuffler.start_playlist(songs_by_id(shuffler, {1, 2}))
+    target = shuffler.catalog[2][20][3]
+    assert shuffler.play_song(target) == shuffler.current == target
+    assert shuffler.playlist is None
+    assert shuffler.history[-1] == target
+    rest = [shuffler.same_album() for _ in range(4)]
+    assert target not in rest
+    assert {s.album_id for s in rest} == {20}

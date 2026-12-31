@@ -14,6 +14,8 @@ Each option has a lock button next to it. Lock an option to make it the only cho
 
 Press **Star** next to a song's title to add it to your favorites, and press it again to remove it. On the start screen, **Shuffle favorites** under "Listen to your favorites" plays only your starred songs in a shuffled order, and plays each one before any song repeats. **Next favorite** skips to the next one, and when a song finishes on its own the next favorite plays. Choosing one of the three options leaves your favorites and goes back to normal shuffling. Favorites are saved in `data/favorites.json`, which isn't checked into git.
 
+To play a particular song, type part of its name in **Search for a song** below the options and pick it from the list. It plays right away, and it won't come up again from its album's queue until the rest of the album has played.
+
 ## Run
 
 ```sh

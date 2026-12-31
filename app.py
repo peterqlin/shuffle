@@ -32,6 +32,15 @@ NEXT_OPTIONS = {
 }
 
 st.set_page_config(page_title="Shuffle", layout="centered")
+# A dropdown closes whenever the page scrolls, so scrolling past the end of its options must not
+# carry on into the page.
+st.html(
+    """<style>
+    [data-testid="stSelectboxVirtualDropdown"], [data-testid="stSelectboxVirtualDropdown"] * {
+        overscroll-behavior: contain;
+    }
+    </style>"""
+)
 
 
 @st.cache_data
